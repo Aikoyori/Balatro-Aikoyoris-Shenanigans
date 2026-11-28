@@ -795,6 +795,9 @@ G.FUNCS.play_cards_from_highlighted = function(e)
             end
         )
     end
+    AKYRS.map(G.hand.cards, function (c, i)
+        c.ability.akyrs_held_in_hand = true
+    end)
     local ret = playCardEval(e)
     return ret
 end
@@ -2163,7 +2166,12 @@ end
 
 local setBlindHook = Blind.set_blind
 function Blind:set_blind(blind, initial, silent)
-    
+    if G.GAME.akyrs_risk_prelude_steps and G.GAME.akyrs_risk_prelude_steps > 0 and G.P_BLINDS[G.GAME.round_resets.blind_choices[G.GAME.blind_on_deck]].boss and blind ~= G.P_BLINDS.bl_akyrs_pta_prelude then
+        G.GAME.akyrs_prelude_to_go = G.GAME.round_resets.blind_choices[G.GAME.blind_on_deck] ~= 'bl_akyrs_pta_prelude' and G.GAME.round_resets.blind_choices[G.GAME.blind_on_deck] or G.GAME.akyrs_prelude_to_go
+        local r = self:set_blind(G.P_BLINDS.bl_akyrs_pta_prelude, initial, silent)
+        G.GAME.akyrs_risk_prelude_steps = G.GAME.akyrs_risk_prelude_steps - 1
+        return r
+    end
 
     if blind and G.GAME.akyrs_ui_should_recalculate then
         AKYRS.recalculate_blind_ui()

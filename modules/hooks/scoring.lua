@@ -325,7 +325,11 @@ function AKYRS.get_used_risks_scoring_targets(_context)
                     --print(func..' wahoo')
                     local newthing = {
                         [func == 'risk_calculate' and 'calculate' or func] = function(self, context)
-                            return risk_center[func](risk_center, risk_obj, context)
+                            local x, y = risk_center[func](risk_center, risk_obj, context)
+                            if x then
+                                x.calculated = false
+                                return x, y
+                            end
                         end
                     }
                     table.insert(ret, { obj = newthing, key = risk_obj.key })

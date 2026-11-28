@@ -804,6 +804,12 @@ return {
                     "Boss Effects are combined",
                 }
             },
+            bl_akyrs_pta_prelude = {
+                name = "Prelude Blind",
+                text = {
+                    
+                }
+            },
         },
         Credits = {
             credits_akyrs_dr_monty_the_snek = {
@@ -5909,6 +5915,36 @@ return {
                     {
                         "Apply an additional",
                         "{C:attention}random Boss Blind{} effect",
+                    },
+                },
+            },
+            c_akyrs_risk_elysium = {
+                name = 'Elysium',
+                text = {
+                    {
+                        "Debuff {C:attention}leftmost{}",
+                        "and {C:attention}rightmost{} Jokers",
+                        "{C:inactive}(Can stack multiple times)",
+                    },
+                },
+            },
+            c_akyrs_risk_prelude = {
+                name = 'Prelude',
+                text = {
+                    {
+                        "Fight a {C:attention}Prelude Blind{}",
+                        "{C:attention}before{} the Boss Blind",
+                        "Gain {C:blue}#1#{} Hand after defeating {C:attention}Prelude Blind",
+                        "{C:inactive}(Can stack multiple times)",
+                    },
+                },
+            },
+            c_akyrs_risk_flow = {
+                name = 'Flow',
+                text = {
+                    {
+                        "Held in hand cards are {C:attention}debuffed",
+                        "after hand {C:attention}scores{}",
                     },
                 },
             },

@@ -154,3 +154,38 @@ AKYRS.PTA.CastBlind{
         return false
     end,
 }
+SMODS.Blind{
+    key = 'pta_prelude',
+    mult = 1,
+    dollars = 0,
+    atlas = 'akyrs_ptaBlinds',
+    boss_colour = HEX("7b194e"), 
+    pos = { x = 0, y = 2 },
+    in_pool = function (self)
+        return false
+    end,
+    calculate = function (self, blind, context)
+        if context.akyrs_prevent_win then
+            return {
+                prevent_win = true,
+                func = function ()
+                    ease_chips(0)
+                    if G.GAME.blind and G.GAME.blind.config.blind then 
+                        discover_card(G.GAME.blind.config.blind)
+                    end
+                    G.GAME.akyrs_won_current_blind = G.GAME.akyrs_won_current_blind - 1
+                    G.GAME.blind:set_blind(G.P_BLINDS[G.GAME.akyrs_prelude_to_go])
+                    local risks = AKYRS.count(G.GAME.akyrs_risk_used, function (risk, index)
+                        return risk.key == 'c_akyrs_risk_prelude'
+                    end)
+                    if G.GAME.akyrs_risk_used[risks - G.GAME.akyrs_risk_prelude_steps] then
+                        ease_hands_played(G.GAME.akyrs_risk_used[risks - G.GAME.akyrs_risk_prelude_steps].ability.extras.h_xt)
+                    end
+                    SMODS.calculate_context({ setting_blind = true, blind = G.P_BLINDS[G.GAME.akyrs_prelude_to_go] })
+                    G.FUNCS.draw_from_deck_to_hand()
+                    AKYRS.force_save()
+                end
+            }
+        end
+    end,
+}

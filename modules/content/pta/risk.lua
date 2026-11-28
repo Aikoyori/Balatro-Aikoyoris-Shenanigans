@@ -608,7 +608,7 @@ AKYRS.PTA.Risk{
             }
         }
     end,
-    risk_difficulty = 2,
+    risk_difficulty = 3,
     use = function (self, card, area, copier)
         G.GAME.akyrs_pta_cast_blinds = G.GAME.akyrs_pta_cast_blinds or {}
         local blct = (G.P_BLINDS[G.GAME.round_resets.blind_choices.Boss] or { boss = {}})
@@ -636,6 +636,114 @@ AKYRS.PTA.Risk{
     risk_calculate = function (self, risk, context)
         if context.end_of_round and context.main_eval then
             G.GAME.akyrs_pta_cast_blinds = nil
+        end
+    end
+}
+
+
+AKYRS.PTA.Risk{
+    key = "risk_elysium",
+    atlas = "ptaRisk",
+    pos = {x=1,y=2},
+    config = {
+        extras = {
+        }
+    },
+    akyrs_originally_from_pta = true,
+    loc_vars = function (self, info_queue, risk)
+        return {
+            vars = {
+                
+            }
+        }
+    end,
+    risk_difficulty = 3,
+    risk_calculate = function (self, risk, context)
+        if context.debuff_card and context.debuff_card.area == G.jokers then
+            local i = AKYRS.find_index(context.debuff_card.area.cards, context.debuff_card)
+            local amnt = AKYRS.count(G.GAME.akyrs_risk_used, function (item, index)
+                return item.key == self.key
+            end, true)
+            if i <= amnt then
+                return {
+                    debuff = true
+                }
+            end
+            if i >= #context.debuff_card.area.cards - amnt + 1 then
+                return {
+                    debuff = true
+                }
+            end
+        end
+    end
+}
+
+AKYRS.PTA.Risk{
+    key = "risk_prelude",
+    atlas = "ptaRisk",
+    pos = {x=2,y=2},
+    config = {
+        extras = {
+            h_xt = 1
+        }
+    },
+    akyrs_originally_from_pta = true,
+    loc_vars = function (self, info_queue, risk)
+        return {
+            vars = {
+                SMODS.signed(risk.ability.extras.h_xt)
+            }
+        }
+    end,
+    risk_difficulty = 3,
+    use = function (self, card, area, copier)
+        G.GAME.akyrs_risk_prelude_steps = G.GAME.akyrs_risk_prelude_steps + 1
+        AKYRS.simple_event_add(function ()
+            AKYRS.simple_event_add(function ()
+                AKYRS.simple_event_add(function ()
+                    AKYRS.update_blind_select_column('boss')
+                    return true
+                end)
+                return true
+            end)
+            return true
+        end)
+    end,
+}
+AKYRS.PTA.Risk{
+    key = "risk_flow",
+    atlas = "ptaRisk",
+    pos = {x=3,y=2},
+    config = {
+        extras = {
+        }
+    },
+    akyrs_originally_from_pta = true,
+    loc_vars = function (self, info_queue, risk)
+        return {
+            vars = {
+            }
+        }
+    end,
+    risk_difficulty = 3,
+    risk_calculate = function (self, risk, context)
+        if context.debuff_card and context.debuff_card.ability.akyrs_held_in_hand then
+            return {
+                debuff = true,
+            }
+        end
+        if context.after then
+            return {
+                func = function ()
+                    AKYRS.simple_event_add(function ()
+                        AKYRS.map(G.hand.cards, function (item, index)
+                            SMODS.recalc_debuff(item)
+                            item:juice_up(0.5, 0.5)
+                        end)
+                        return true
+                    end, 0)
+                end
+            }
         end
     end
 }

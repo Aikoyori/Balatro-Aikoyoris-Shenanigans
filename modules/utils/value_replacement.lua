@@ -360,6 +360,9 @@ function AKYRS.blind_handler()
                 if (v.ability.boss_must_be_played_immediately == true) then
                     v.ability.boss_must_be_played_immediately = false
                 end
+                if (v.ability.akyrs_held_in_hand == true) then
+                    v.ability.akyrs_held_in_hand = false
+                end
             end
             v.ability.akyrs_already_discarded = nil
         end
@@ -698,7 +701,7 @@ end
 function AKYRS.blind_choice_icon_change(blind_choice, args)
     args = args or {}
     if G.GAME.akyrs_risk_prelude_steps and G.GAME.akyrs_risk_prelude_steps > 0 and (blind_choice.config.boss) then
-        local showdown = not (v.boss.min <= math.max(1, G.GAME.round_resets.ante) and ((math.max(1, G.GAME.round_resets.ante))%G.GAME.win_ante ~= 0 or G.GAME.round_resets.ante < 2))
+        local showdown = not (blind_choice.config.boss.min <= math.max(1, G.GAME.round_resets.ante) and ((math.max(1, G.GAME.round_resets.ante))%G.GAME.win_ante ~= 0 or G.GAME.round_resets.ante < 2))
         local new_blind = SMODS.create_sprite(0,0, 0.8, 0.8, SMODS.get_atlas('akyrs_ptaBlinds'), { x = 0, y = 2 }) 
         ---@type AnimatedSprite
         blind_choice.animation = blind_choice.animation

@@ -771,24 +771,21 @@ AKYRS.PTA.Risk{
     risk_give_rewards = function (self, risk)
         
     end,
+    use = function (self, card, area, copier)
+        G.AKYRS_POOL_EXPERT_PLUS_ONLY = true
+        local blind_to_start = SMODS.poll_object { type = 'Blind', seed = 'akyrs_expert_showdown'}
+        if AKYRS.is_mp() then
+            AKYRS.start_blind_arbitrarily(blind_to_start)
+        else
+            if #(G.GAME.akyrs_pta_cast_blinds or {}) > 0 then
+                G.GAME.akyrs_pta_cast_blinds[1] = blind_to_start
+            else
+                G.GAME.round_resets.blind_choices.Boss = blind_to_start
+            end
+            G.AKYRS_REFRESH_BOSS_BLIND_UI = true
+        end
+        G.AKYRS_POOL_EXPERT_PLUS_ONLY = false
+    end,
     risk_calculate = function (self, risk, context)
-        if context.debuff_card and context.debuff_card.ability.akyrs_held_in_hand then
-            return {
-                debuff = true,
-            }
-        end
-        if context.after then
-            return {
-                func = function ()
-                    AKYRS.simple_event_add(function ()
-                        AKYRS.map(G.hand.cards, function (item, index)
-                            SMODS.recalc_debuff(item)
-                            item:juice_up(0.5, 0.5)
-                        end)
-                        return true
-                    end, 0)
-                end
-            }
-        end
     end
 }

@@ -62,3 +62,13 @@ pattern = """    local label_scale = 0.5"""
 position = "before"
 payload = """end"""
 match_indent = true
+
+
+[[patches]]
+[patches.pattern]
+target = '=[SMODS _ "src/utils/weights.lua"]'
+pattern = """            elseif options.ignore_showdown_check then"""
+position = "before"
+payload = """elseif options.akyrs_allow_all_bosses_regardless then
+   eligible_bosses[k] = res and true or nil"""
+match_indent = true

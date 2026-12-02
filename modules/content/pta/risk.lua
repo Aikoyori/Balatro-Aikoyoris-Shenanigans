@@ -3,7 +3,7 @@ SMODS.ConsumableType{
     primary_colour = HEX("ffa661"),
     secondary_colour = HEX("7b194e"),
     collection_rows = { 5, 5 },
-    shop_rate = 1,
+    shop_rate = 0,
     default = "c_akyrs_umbral_break_up"
 }
 
@@ -16,7 +16,7 @@ SMODS.UndiscoveredSprite{
 ---@class AKYRS.PTA.Risk: SMODS.Consumable
 ---@field loc_vars? fun(self: SMODS.Center|table, info_queue: table, risk: table): table? Provides simple control over displaying descriptions and tooltips of the card. See [`loc_vars`](https://docs.smods.dev/API%20Documentation/Localization#loc_vars) documentation for return value details. 
 ---@field risk_calculate? fun(self: SMODS.Center|table, risk: table, context: CalcContext|table): table?, boolean?  Calculates effects based on parameters in `context`. See [SMODS calculation](https://docs.smods.dev/API%20Documentation/Calculate-Functions) docs for details. 
----@field risk_difficulty? number determines reward for the pack
+---@field risk_give_rewards? fun(self: SMODS.Center|table, risk: table) Rewards to give, override it in the definitions for non-reward tag rewards
 ---@overload fun(self: AKYRS.PTA.Risk): AKYRS.PTA.Risk
 AKYRS.PTA.Risk = SMODS.Consumable:extend {
     set = 'Risk',
@@ -42,6 +42,9 @@ AKYRS.PTA.Risk = SMODS.Consumable:extend {
         SMODS.Consumable.inject(self, i)
     end,
     risk_difficulty = 1,
+    risk_give_rewards = function (self, card)
+
+    end,
 }
 
 ---@type fun(self: SMODS.Consumable|table, card: Card|table, area: CardArea|table, copier?: table)
@@ -611,27 +614,25 @@ AKYRS.PTA.Risk{
     risk_difficulty = 3,
     use = function (self, card, area, copier)
         G.GAME.akyrs_pta_cast_blinds = G.GAME.akyrs_pta_cast_blinds or {}
+        local pick_blind = function()
+            return SMODS.poll_object { type = 'Blind', seed = "akyrs_pta_cast", filter = function (pool)
+                return AKYRS.filter_table(pool, function (item, index)
+                    return not AKYRS.is_in_table(G.GAME.akyrs_pta_cast_blinds, item.key) and not G.P_BLINDS[item.key].akyrs_cast_blinds and not ((G.P_BLINDS[item.key].debuff or {}).akyrs_is_puzzle_blind)
+                end, true, true)
+            end}
+        end
         local blct = (G.P_BLINDS[G.GAME.round_resets.blind_choices.Boss] or { boss = {}})
         if not blct.akyrs_cast_blinds then
-            G.GAME.akyrs_pta_cast_blinds[#G.GAME.akyrs_pta_cast_blinds+1] = G.GAME.round_resets.blind_choices.Boss
+            local boss_center = G.P_BLINDS[G.GAME.round_resets.blind_choices.Boss]
+            if ((boss_center or {}).debuff or {}).akyrs_is_puzzle_blind then
+                boss_center = G.P_BLINDS[pick_blind()]
+            end
+            G.GAME.akyrs_pta_cast_blinds[#G.GAME.akyrs_pta_cast_blinds+1] = boss_center.key
         end
         local showdown = blct.boss.showdown
-        G.GAME.akyrs_pta_cast_blinds[#G.GAME.akyrs_pta_cast_blinds+1] = SMODS.poll_object { type = 'Blind', seed = "akyrs_pta_cast", filter = function (pool)
-            return AKYRS.filter_table(pool, function (item, index)
-                return not AKYRS.is_in_table(G.GAME.akyrs_pta_cast_blinds, item.key) and not G.P_BLINDS[item.key].akyrs_cast_blinds
-            end, true, true)
-        end}
+        G.GAME.akyrs_pta_cast_blinds[#G.GAME.akyrs_pta_cast_blinds+1] = pick_blind()
         G.GAME.round_resets.blind_choices.Boss = showdown and 'bl_akyrs_pta_final_catastrophic_cast' or 'bl_akyrs_pta_the_cast'
-        AKYRS.simple_event_add(function ()
-            AKYRS.simple_event_add(function ()
-                AKYRS.simple_event_add(function ()
-                    AKYRS.update_blind_select_column('boss')
-                    return true
-                end)
-                return true
-            end)
-            return true
-        end)
+        G.AKYRS_REFRESH_BOSS_BLIND_UI = true
     end,
     risk_calculate = function (self, risk, context)
         if context.end_of_round and context.main_eval then
@@ -726,6 +727,50 @@ AKYRS.PTA.Risk{
         }
     end,
     risk_difficulty = 3,
+    risk_calculate = function (self, risk, context)
+        if context.debuff_card and context.debuff_card.ability.akyrs_held_in_hand then
+            return {
+                debuff = true,
+            }
+        end
+        if context.after then
+            return {
+                func = function ()
+                    AKYRS.simple_event_add(function ()
+                        AKYRS.map(G.hand.cards, function (item, index)
+                            SMODS.recalc_debuff(item)
+                            item:juice_up(0.5, 0.5)
+                        end)
+                        return true
+                    end, 0)
+                end
+            }
+        end
+    end
+}
+
+AKYRS.PTA.Risk{
+    key = "risk_showdown",
+    set = 'Spectral',
+    soul_set = 'Risk',
+    soul_rate = 0.005,
+    atlas = "ptaRisk",
+    pos = {x=4,y=2}, -- for now the art is spectral i might add a replicant variant
+    config = {
+        extras = {
+        }
+    },
+    akyrs_originally_from_pta = true,
+    loc_vars = function (self, info_queue, risk)
+        return {
+            vars = {
+            }
+        }
+    end,
+    risk_difficulty = 4,
+    risk_give_rewards = function (self, risk)
+        
+    end,
     risk_calculate = function (self, risk, context)
         if context.debuff_card and context.debuff_card.ability.akyrs_held_in_hand then
             return {

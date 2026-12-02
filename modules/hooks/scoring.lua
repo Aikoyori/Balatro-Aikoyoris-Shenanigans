@@ -382,8 +382,16 @@ end
 
 local a2phook = SMODS.add_to_pool
 function SMODS.add_to_pool(proto, args)
+    args = args or {}
     if AKYRS.get_assist_config('no_aikoshen_content', false) and proto.mod == AKYRS then
         return false
+    end
+    if proto.set == 'Blind' and G.AKYRS_POOL_EXPERT_PLUS_ONLY then
+        if (proto.debuff or {}).akyrs_blind_difficulty then
+            return true, { akyrs_allow_all_bosses_regardless = true }
+        else 
+            return false
+        end
     end
     return a2phook(proto, args)
 end

@@ -15,6 +15,8 @@ local function talismanCheck(v,big,omega,jen)
 end
 
 
+
+
 local to_big = to_big or function(x) return x end
 
 SMODS.Blind{

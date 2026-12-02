@@ -443,6 +443,10 @@ AKYRS.DescriptionDummy{
     key = "scenario_tag_charges_decreases",
 }
 
+AKYRS.DescriptionDummy{
+    key = "risk_cards_tooltip",
+}
+
 SMODS.DynaTextEffect {
     key = "obfuscate",
     func = function (dynatext, index, letter)

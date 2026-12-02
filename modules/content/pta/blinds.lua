@@ -130,7 +130,8 @@ AKYRS.PTA.CastBlind = SMODS.Blind:extend {
             end
             --print(calc_return)
             --print(calc_results)
-            calc_return.extras = SMODS.merge_effects(calc_results)
+            calc_return.extra = SMODS.merge_effects(calc_results)
+            AKYRS.map()
             return calc_return
         end
     end

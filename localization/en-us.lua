@@ -747,7 +747,7 @@ return {
                 name = "The Bus",
                 text = {
                     "Discard half the number of cards",
-                    "drawn every hand drawn",
+                    "drawn every hand drawn after first",
                 }
             },
             bl_akyrs_the_ether= {
@@ -1521,6 +1521,14 @@ return {
                 text={
                     "{C:red}-1{} Charge",
                     "at the end of round",
+                },
+            },
+            dd_akyrs_risk_cards_tooltip = {
+                name="Risk Cards?",
+                text={
+                    "Apply its listed effect",
+                    "during {C:attention}Boss Blind",
+                    "when {C:attention}used",
                 },
             },
         },
@@ -4198,6 +4206,39 @@ return {
                     "{C:attention}#2#{} random {C:akyrs_scenario_blue}Scenarios{}",
                 },
             },
+            p_akyrs_risk_pack_normal = { 
+                name = "Risk Pack",
+                text={
+                    "Choose {C:attention}#1#{} of up to",
+                    "{C:attention}#2#{C:red} Risk{} cards to",
+                    "be used immediately",
+                },
+            },
+            p_akyrs_risk_pack_jumbo = { 
+                name = "Jumbo Risk Pack",
+                text={
+                    "Choose {C:attention}#1#{} of up to",
+                    "{C:attention}#2#{C:red} Risk{} cards to",
+                    "be used immediately",
+                },
+            },
+            p_akyrs_risk_pack_mega = { 
+                name = "Mega Risk Pack",
+                text={
+                    "Choose {C:attention}#1#{} of up to",
+                    "{C:attention}#2#{C:red} Risk{} cards to",
+                    "be used immediately",
+                },
+            },
+            p_akyrs_risk_pack_ultra = { 
+                name = "Ultra Risk Pack",
+                text={
+                    "Choose {C:attention}#1#{} of up to",
+                    "{C:attention}#2#{C:red} Risk{} cards to",
+                    "be used immediately",
+                },
+            },
+
             -- stakes & such
             akyrs_copper_sticker={
                 name="Copper Sticker",
@@ -4912,7 +4953,17 @@ return {
                 },
             },
         },
-        Spectral={},
+        Spectral={
+            c_akyrs_risk_showdown = {
+                name="Showdown",
+                text={
+                    {
+                        "Replace {C:attention}upcoming{} boss blind",
+                        "with {C:attention}Expert or Higher{} bosses",
+                    },
+                },
+            },
+        },
         Stake={
             stake_akyrs_inner = {
                 name = "Inner Stake",
@@ -5059,6 +5110,13 @@ return {
                 text={
                     "Gives a free",
                     "{C:akyrs_scenario_dark_yellow}Flavoured {C:akyrs_scenario_dark_pink}Scenario {C:akyrs_scenario_dark_blue}Pack",
+                },
+            },
+            tag_akyrs_risky_tag={
+                name="Risky Tag",
+                text={
+                    "Gives a free",
+                    "{C:red}Mega Risk Pack",
                 },
             },
         },
@@ -6265,6 +6323,7 @@ return {
             k_akyrs_umbral_pack = "Umbral Pack",
             k_akyrs_replica_pack = "Replica Pack",
             k_akyrs_scenario_pack = "Scenario Pack",
+            k_akyrs_risk_pack = "Risk Pack",
 
             b_bet = "Bets",
             b_risk = "Risk",

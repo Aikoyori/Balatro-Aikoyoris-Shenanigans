@@ -36,7 +36,15 @@ function Game:update_blind_select(dt)
             self.STATE = self.STATES.AKYRS_BOSS_SELECT
         end
     end
-    return ubs(self,dt)
+    local x = ubs(self,dt)
+    if G.AKYRS_REFRESH_BOSS_BLIND_UI then
+        AKYRS.simple_event_add(function ()
+            AKYRS.update_blind_select_column('boss')
+            return true
+        end)
+        G.AKYRS_REFRESH_BOSS_BLIND_UI = nil
+    end
+    return x
 end
 function Game:akyrs_update_boss_select(dt)
     if self.buttons then self.buttons:remove(); self.buttons = nil end

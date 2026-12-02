@@ -62,15 +62,6 @@ assert(SMODS.load_file("./modules/content/scenario.lua"))()
 assert(SMODS.load_file("./modules/content/shops.lua"))()
 assert(SMODS.load_file("./modules/content/currencies.lua"))()
 
--- PTA content
-assert(SMODS.load_file("./modules/content/pta/atlas.lua"))()
-assert(SMODS.load_file("./modules/content/pta/commons.lua"))()
-assert(SMODS.load_file("./modules/content/pta/risk.lua"))()
-assert(SMODS.load_file("./modules/content/pta/reward.lua"))()
-assert(SMODS.load_file("./modules/content/pta/tags_boosters.lua"))()
-assert(SMODS.load_file("./modules/content/pta/blinds.lua"))()
--- END PTA content
-
 assert(SMODS.load_file("./modules/content/edition.lua"))()
 assert(SMODS.load_file("./modules/content/tags.lua"))()
 assert(SMODS.load_file("./modules/ui.lua"))()
@@ -89,6 +80,15 @@ assert(SMODS.load_file("./modules/content/challenges.lua"))()
 assert(SMODS.load_file("./modules/content/pokerhands.lua"))()
 assert(SMODS.load_file("./modules/tooltip.lua"))()
 assert(SMODS.load_file("./modules/config_menu.lua"))()
+
+-- PTA content
+assert(SMODS.load_file("./modules/content/pta/atlas.lua"))()
+assert(SMODS.load_file("./modules/content/pta/commons.lua"))()
+assert(SMODS.load_file("./modules/content/pta/risk.lua"))()
+assert(SMODS.load_file("./modules/content/pta/reward.lua"))()
+assert(SMODS.load_file("./modules/content/pta/tags_boosters.lua"))()
+assert(SMODS.load_file("./modules/content/pta/blinds.lua"))()
+-- END PTA content
 
 assert(SMODS.load_file("./modules/utils/credits.lua"))()
 assert(SMODS.load_file("./modules/hooks/game_state.lua"))()

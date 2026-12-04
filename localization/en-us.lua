@@ -4035,6 +4035,15 @@ return {
                     "learn what it does",
                 },
             },
+            undiscovered_reward = {
+                name="Not Discovered",
+                text={
+                    "Purchase or use",
+                    "this card in an",
+                    "unseeded run to",
+                    "learn what it does",
+                },
+            },
             undiscovered_replicant = {
                 name="Not Discovered",
                 text={
@@ -4210,7 +4219,7 @@ return {
                 name = "Risk Pack",
                 text={
                     "Choose {C:attention}#1#{} of up to",
-                    "{C:attention}#2#{C:red} Risk{} cards to",
+                    "{C:attention}#2#{C:risk} Risk{} cards to",
                     "be used immediately",
                 },
             },
@@ -4218,7 +4227,7 @@ return {
                 name = "Jumbo Risk Pack",
                 text={
                     "Choose {C:attention}#1#{} of up to",
-                    "{C:attention}#2#{C:red} Risk{} cards to",
+                    "{C:attention}#2#{C:risk} Risk{} cards to",
                     "be used immediately",
                 },
             },
@@ -4226,7 +4235,7 @@ return {
                 name = "Mega Risk Pack",
                 text={
                     "Choose {C:attention}#1#{} of up to",
-                    "{C:attention}#2#{C:red} Risk{} cards to",
+                    "{C:attention}#2#{C:risk} Risk{} cards to",
                     "be used immediately",
                 },
             },
@@ -4234,7 +4243,39 @@ return {
                 name = "Ultra Risk Pack",
                 text={
                     "Choose {C:attention}#1#{} of up to",
-                    "{C:attention}#2#{C:red} Risk{} cards to",
+                    "{C:attention}#2#{C:risk} Risk{} cards to",
+                    "be used immediately",
+                },
+            },
+            p_akyrs_reward_pack_normal = { 
+                name = "Reward Pack",
+                text={
+                    "Choose {C:attention}#1#{} of up to",
+                    "{C:attention}#2#{C:reward} Reward{} cards to",
+                    "be used immediately",
+                },
+            },
+            p_akyrs_reward_pack_jumbo = { 
+                name = "Jumbo Reward Pack",
+                text={
+                    "Choose {C:attention}#1#{} of up to",
+                    "{C:attention}#2#{C:reward} Reward{} cards to",
+                    "be used immediately",
+                },
+            },
+            p_akyrs_reward_pack_mega = { 
+                name = "Mega Reward Pack",
+                text={
+                    "Choose {C:attention}#1#{} of up to",
+                    "{C:attention}#2#{C:reward} Reward{} cards to",
+                    "be used immediately",
+                },
+            },
+            p_akyrs_reward_pack_ultra = { 
+                name = "Ultra Reward Pack",
+                text={
+                    "Choose {C:attention}#1#{} of up to",
+                    "{C:attention}#2#{C:reward} Reward{} cards to",
                     "be used immediately",
                 },
             },
@@ -5116,7 +5157,35 @@ return {
                 name="Risky Tag",
                 text={
                     "Gives a free",
-                    "{C:red}Mega Risk Pack",
+                    "{C:risk}Mega Risk Pack",
+                },
+            },
+            tag_akyrs_reward_tag_tier_1={
+                name="Tier 1 Reward Tag",
+                text={
+                    "Gives a free",
+                    "{C:reward}Risk Pack",
+                },
+            },
+            tag_akyrs_reward_tag_tier_2={
+                name="Tier 2 Reward Tag",
+                text={
+                    "Gives a free",
+                    "{C:reward}Jumbo Reward Pack",
+                },
+            },
+            tag_akyrs_reward_tag_tier_3={
+                name="Tier 3 Reward Tag",
+                text={
+                    "Gives a free",
+                    "{C:reward}Mega Reward Pack",
+                },
+            },
+            tag_akyrs_reward_tag_tier_4={
+                name="Tier 4 Reward Tag",
+                text={
+                    "Gives a free",
+                    "{C:reward}Ultra Reward Pack",
                 },
             },
         },
@@ -6007,6 +6076,104 @@ return {
                 },
             },
         },
+        Reward = {
+            c_akyrs_reward_conform = {
+                name = 'Conform',
+                text = {
+                    {
+                        "Convert up to {C:attention}#1#{} selected cards",
+                        "into the {C:attention}rightmost{} card's suit",
+                    },
+                },
+            },
+            c_akyrs_reward_chance = {
+                name = 'Chance',
+                text = {
+                    {
+                        "Permanently add {C:attention}#1#{} to numerator",
+                        "to up to any {C:attention}#2# selected cards {C:inactive}(if possible)",
+                        "{C:inactive}(Note: Applies last)",
+                    },
+                },
+            },
+            c_akyrs_reward_align = {
+                name = 'Align',
+                text = {
+                    {
+                        "Levels up the {C:attention}#1# {C:purple}most played",
+                        "poker hands by #2#",
+                        "{C:inactive}(Picks higher order in Run Info",
+                        "{C:inactive}as tiebreaker)",
+                    },
+                },
+            },
+            c_akyrs_reward_align = {
+                name = 'Align',
+                text = {
+                    {
+                        "Levels up the {C:attention}#1# {C:purple}most played",
+                        "poker hands by #2#",
+                        "{C:inactive}(Picks higher order in Run Info",
+                        "{C:inactive}as tiebreaker)",
+                    },
+                },
+            },
+            c_akyrs_reward_bloom = {
+                name = 'Bloom',
+                text = {
+                    {
+                        "Select {C:attention}#1#{} playing card",
+                        "to make {C:attention}#2# copies{} of it",
+                        "and give those copies{}",
+                        "random {C:attention}Enhancements",
+                    },
+                },
+            },
+            c_akyrs_reward_metalicize = {
+                name = 'Metalicize',
+                text = {
+                    {
+                        "Add {C:dark_edition}Foil{}, {C:dark_edition}Holographic{},",
+                        "or {C:dark_edition}Polychrome{} edition to a random Joker",
+                    },
+                },
+            },
+            c_akyrs_reward_shine = {
+                name = 'Shine',
+                text = {
+                    {
+                        "Give up to {C:attention}#1#{} cards either",
+                        "a random {C:dark_edition}Edition{},",
+                        "{C:attention}Enhancement{}, or a {C:attention}Seal{}",
+                    },
+                },
+            },
+            c_akyrs_reward_parlay = {
+                name = 'Parlay',
+                text = {
+                    {
+                        "Creates up to {C:attention}#1#{} random {C:risk}Risk{} cards",
+                        "{C:inactive}(Must have room)",
+                    },
+                },
+            },
+            c_akyrs_reward_remember = {
+                name = 'Remember',
+                text = {
+                    {
+                        "{C:purple}Upgrades a {C:attention}random{} voucher",
+                    },
+                },
+            },
+            c_akyrs_reward_dream = {
+                name = 'Dream',
+                text = {
+                    {
+                        "Create a random {C:dark_edition}Negative{} Joker",
+                    },
+                },
+            },
+        },
     },
     misc = {
         achievement_names={
@@ -6095,8 +6262,10 @@ return {
             b_scenario_cards = "Scenario Cards",
             b_alphabet_cards = "Alphabet Cards",
             b_risk_cards = "Risk Cards",
+            b_reward_cards = "Reward Cards",
             k_umbral = "Umbral",
             k_risk = "Risk",
+            k_reward = "Reward",
             k_replicant = "Replicant",
             k_alphabet = "Alphabet",
             k_scenario = "Scenario",
@@ -6104,7 +6273,7 @@ return {
             k_enchantment = "Enchantment",
 
             b_akyrs_alphabets="Alphabet Cards",
-            k_aikoyoriextrabases = "Extra Base",
+            k_aikoyoriextrabases = "Special Cards",
             k_akyrs_alphabets = "Alphabet",
             k_akyrs_bet= "Bet",
             k_akyrs_enchantment= "Enchantment",
@@ -6324,6 +6493,7 @@ return {
             k_akyrs_replica_pack = "Replica Pack",
             k_akyrs_scenario_pack = "Scenario Pack",
             k_akyrs_risk_pack = "Risk Pack",
+            k_akyrs_reward_pack = "Reward Pack",
 
             b_bet = "Bets",
             b_risk = "Risk",

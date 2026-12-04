@@ -1013,7 +1013,7 @@ SMODS.Consumable{
     use = function (self, card, area, copier)
         AKYRS.juice_like_tarot(card)
         G.GAME.akyrs_prob_mod = G.GAME.akyrs_prob_mod or {}
-        table.insert(G.GAME.akyrs_prob_mod, {n_add = card.ability.extras.n, d_add = card.ability.extras.d, id = "d1"})
+        table.insert(G.GAME.akyrs_prob_mod, {n_add = card.ability.extras.n, d_add = card.ability.extras.d, id = "umbral_d1"})
     end
 }
 SMODS.Consumable{

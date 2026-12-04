@@ -651,3 +651,10 @@ function Card:change_suit(new_suit)
     AKYRS.from_change_base = nil
     return unpack(x)
 end
+
+local getdefaultvars = SMODS.get_default_ability_vars
+function SMODS.get_default_ability_vars(center, card, no_copy)
+    local vars = getdefaultvars(center, card, no_copy)
+    vars.akyrs_prob_mod = vars.akyrs_prob_mod or {}
+    return vars
+end

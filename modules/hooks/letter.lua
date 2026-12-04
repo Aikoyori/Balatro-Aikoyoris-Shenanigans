@@ -308,6 +308,10 @@ end
 local cashOutHook = G.FUNCS.cash_out
 G.FUNCS.cash_out = function(e)
     if G.P_BLINDS[G.GAME.round_resets.blind_choices[G.GAME.blind_on_deck]].boss then
+        for i, oneriskkey in ipairs(G.GAME.akyrs_risk_used) do
+            local risk = G.P_CENTERS[oneriskkey.key]
+            risk:risk_give_rewards(oneriskkey)
+        end
         G.GAME.akyrs_risk_used = {}
         G.GAME.akyrs_risk_prelude_steps = 0
     end

@@ -104,7 +104,7 @@ SMODS.Edition{
             }
         end
     end,
-    weight = 5,
+    weight = 1,
 }
 
 SMODS.Edition{

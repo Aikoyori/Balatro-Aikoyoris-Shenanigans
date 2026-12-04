@@ -4,7 +4,7 @@ SMODS.ConsumableType{
     secondary_colour = HEX("7b194e"),
     collection_rows = { 5, 5 },
     shop_rate = 0,
-    default = "c_akyrs_umbral_break_up"
+    default = "c_akyrs_risk_hinder"
 }
 
 SMODS.UndiscoveredSprite{
@@ -42,7 +42,10 @@ AKYRS.PTA.Risk = SMODS.Consumable:extend {
         SMODS.Consumable.inject(self, i)
     end,
     risk_difficulty = 1,
-    risk_give_rewards = function (self, card)
+    risk_give_rewards = function (self, risk)
+        if self.risk_difficulty then
+            add_tag(Tag('tag_akyrs_reward_tag_tier_'..math.max(math.min(math.floor(self.risk_difficulty), 4),1)))
+        end
 
     end,
 }

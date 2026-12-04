@@ -202,6 +202,23 @@ function SMODS.get_probability_vars(trigger_obj, base_numerator, base_denominato
             end
         end
     end
+    if not non_modifiable and ((trigger_obj or {}).ability or {}).akyrs_prob_mod then
+        local m = trigger_obj.ability.akyrs_prob_mod
+        for _, mod in ipairs(m) do
+            if mod.n_add then
+                n = n + mod.n_add
+            end
+            if mod.d_add then
+                d = d + mod.d_add
+            end
+            if mod.n_mult then
+                n = n * mod.n_mult
+            end
+            if mod.d_mult then
+                n = n * mod.d_mult
+            end
+        end
+    end
     return n, d
 end
 

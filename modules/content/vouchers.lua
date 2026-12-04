@@ -112,6 +112,7 @@ SMODS.Voucher {
             }
         }
     end,
+    weight = 6,
     redeem = function (self, card) 
         SMODS.change_play_limit(card.ability.extras.addentum)
         SMODS.change_discard_limit(card.ability.extras.addentum)
@@ -128,6 +129,7 @@ SMODS.Voucher {
     key = "worlds_end",
     atlas = 'aikoyoriVouchers', pos = { x = 1, y = 0 } ,
     cost = 25,
+    weight = 4,
     config = {
         extras = {
             addentum = 2

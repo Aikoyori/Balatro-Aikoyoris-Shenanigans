@@ -763,6 +763,33 @@ AKYRS.get_most_played = function()
     return _planet, _handname, _played
 end
 
+AKYRS.get_most_played_hand_ranking = function(args)
+    local args = args or {}
+    local hands = {}
+    local rankings = {}
+    local maxima = 0
+    for k, v in pairs(G.GAME.hands) do
+        if v.visible or args.includes_hidden then
+            if v.played then
+                hands[v.played] = hands[v.played] or {}
+                hands[v.played][#hands[v.played]+1] = k
+                maxima = v.played > maxima and v.played or maxima
+            end
+        end
+    end
+    -- don't forget to sort by order from high to low inside each sublists
+    for i = maxima, 0, -1 do
+        if hands[i] then
+            table.sort(hands[i], function (a, b)
+                return G.GAME.hands[a].order < G.GAME.hands[b].order
+            end)
+            rankings[#rankings+1] = hands[i]
+        end
+    end
+    return rankings
+end
+
+
 AKYRS.get_planet_for_hand = function(_hand)
     local _planet
     for k, v in pairs(G.P_CENTER_POOLS.Planet) do
@@ -2666,4 +2693,23 @@ AKYRS.event_only_if = function ( func , predicate , ...)
         func()
     end
     
+end
+
+---combine
+---@param areas string[]
+---@param card Card
+---@return table
+function AKYRS.combine_cards_in_area(areas, card, args)
+    local areas = areas or { 'jokers', 'consumeables', 'hand' }
+    local args = args or {}
+    local cards_list = SMODS.merge_lists( AKYRS.map(areas, 
+        function (item, index)
+            return G[item][args.card_table or 'highlighted']
+        end, true)
+    )
+    return AKYRS.filter_table(cards_list,
+        function (ca)
+            return (ca ~= card or args.count_current) and (not args.func or args.func(ca))
+        end, 
+    true, true)
 end

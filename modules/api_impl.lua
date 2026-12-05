@@ -556,3 +556,13 @@ function AKYRS.scenario_modifiers(value, typer)
     end
     return value
 end
+
+
+function AKYRS.mod_rarity(rarity, mod)
+    if not rarity then return nil end
+    local equivalence = AKYRS_CROSSMOD.rarity_equivalence[rarity] or rarity
+    local truerarity = AKYRS.rarity_map(equivalence)
+    local index = AKYRS.find_index(AKYRS_CROSSMOD.rarity_order, truerarity)
+    local cropped = math.min(math.max(index + mod, 1), #AKYRS_CROSSMOD.rarity_order)
+    return AKYRS_CROSSMOD.rarity_order[cropped]
+end

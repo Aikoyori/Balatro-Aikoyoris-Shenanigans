@@ -150,3 +150,19 @@ end
 function AKYRS.get_additional_center_lists()
     return AKYRS.combine_key_table(AKYRS.Scenarios)
 end
+
+AKYRS_CROSSMOD.rarity_order = {
+    'akyrs_slop',
+    'Common',
+    'Uncommon',
+    'Rare',
+    'cry_epic',
+    'Legendary',
+    'cry_exotic',
+    "entr_entropic",
+}
+
+AKYRS_CROSSMOD.rarity_equivalence = {
+    ['akyrs_unique'] = 'Uncommon',
+    ['akyrs_emerald'] = 'Common',
+}

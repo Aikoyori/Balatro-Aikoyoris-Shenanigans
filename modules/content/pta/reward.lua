@@ -4,7 +4,7 @@ SMODS.ConsumableType{
     secondary_colour = HEX("ff9ee3"),
     collection_rows = { 5, 5 },
     shop_rate = 0,
-    default = "c_akyrs_umbral_break_up"
+    default = "c_akyrs_reward_conform"
 }
 
 SMODS.UndiscoveredSprite{
@@ -241,7 +241,7 @@ AKYRS.PTA.Reward {
         for i = 1, card.ability.extras.copies do
             AKYRS.simple_event_add(function ()
                 if AKYRS.has_room(G.consumeables) then
-                    SMODS.add_card({ set = 'Risk', no_edition = true })
+                    SMODS.add_card({ set = 'Risk', no_edition = true, 'akyrs_reward_parlay' })
                 end
                 return true
             end)
@@ -338,8 +338,160 @@ AKYRS.PTA.Reward {
     use = function (self, card, area, copier)
         AKYRS.juice_like_tarot(card)
         AKYRS.simple_event_add(function ()
-            SMODS.add_card({ set = 'Joker', edition = 'e_negative' })
+            SMODS.add_card({ set = 'Joker', edition = 'e_negative', seed = 'akyrs_reward_dream' })
             return true
         end)
+    end
+}
+
+AKYRS.PTA.Reward {
+    key = 'reward_sprint',
+    atlas = "ptaReward",
+    pos = { x = 3, y = 1 },
+    config = {
+        extras = {
+        }
+    },
+    loc_vars = function (self, info_queue, card)
+        return {
+            vars = {
+            }
+        }
+    end,
+    can_use = function (self, card)
+        return true
+    end,
+    use = function (self, card, area, copier)
+        AKYRS.juice_like_tarot(card)
+        add_tag(Tag(SMODS.poll_object{ type = 'Tag', 'akyrs_reward_sprint_tag' }))
+        AKYRS.simple_event_add(function ()
+            if AKYRS.has_room(G.consumeables) then
+                SMODS.add_card({ set = 'Scenario', no_edition = true, seed = 'akyrs_reward_sprint_scenario', area = G.consumeables })
+            end
+            return true
+        end)
+    end
+}
+
+AKYRS.PTA.Reward {
+    key = 'reward_sulfur',
+    atlas = "ptaReward",
+    pos = { x = 4, y = 1 },
+    config = {
+        extras = {
+        },
+        max_highlighted = 4,
+    },
+    loc_vars = function (self, info_queue, card)
+        return {
+            vars = {
+                card.ability.max_highlighted
+            }
+        }
+    end,
+    use = function (self, card, area, copier)
+        AKYRS.juice_like_tarot(card)
+        table.sort(G.hand.highlighted, function (a, b)
+            return a.T.x < b.T.x
+        end)
+        SMODS.destroy_cards(G.hand.highlighted)
+    end
+}
+
+AKYRS.PTA.Reward {
+    key = 'reward_enlighten',
+    atlas = "ptaReward",
+    pos = { x = 5, y = 1 },
+    config = {
+        extras = {
+            copies = 3,
+        },
+    },
+    loc_vars = function (self, info_queue, card)
+        return {
+            vars = {
+                card.ability.extras.copies,
+            }
+        }
+    end,
+    use = function (self, card, area, copier)
+        AKYRS.juice_like_tarot(card)
+        AKYRS.simple_event_add(function ()
+            SMODS.add_card({ set = 'Consumeables', seed = 'akyrs_reward_enlighten_consumeable', area = G.consumeables, edition = 'e_negative' })
+            return true
+        end)
+    end
+}
+
+AKYRS.PTA.Reward {
+    key = 'reward_legacy',
+    atlas = "ptaReward",
+    pos = { x = 0, y = 2 },
+    config = {
+        extras = {
+            hz = 1,
+        },
+    },
+    loc_vars = function (self, info_queue, card)
+        return {
+            vars = {
+                SMODS.signed(card.ability.extras.hz),
+            }
+        }
+    end,
+    can_use = function (self, card)
+        return #AKYRS.filter_table(G.jokers.cards, function (_card, index)
+            return not SMODS.is_eternal(_card)
+        end, true, true) > 0
+    end,
+    use = function (self, card, area, copier)
+        AKYRS.juice_like_tarot(card)
+        AKYRS.simple_event_add(function ()
+            local pick_joker = pseudorandom_element(AKYRS.filter_table(G.jokers.cards, function (_card, index)
+                return not SMODS.is_eternal(_card)
+            end, true,true),'akyrs_reward_legacy_destroy')
+            if pick_joker then
+                SMODS.destroy_cards({pick_joker})
+                G.hand:change_size(card.ability.extras.hz)
+            end
+            return true
+        end)
+    end
+}
+
+AKYRS.PTA.Reward {
+    key = 'reward_rebirth',
+    atlas = "ptaReward",
+    pos = { x = 1, y = 2 },
+    config = {
+        extras = {
+            destroy = 1,
+        },
+    },
+    loc_vars = function (self, info_queue, card)
+        return {
+            vars = {
+                (card.ability.extras.destroy),
+            }
+        }
+    end,
+    can_use = function (self, card)
+        return #AKYRS.filter_table(G.jokers.highlighted, function (_card, index)
+            return not SMODS.is_eternal(_card) and _card.ability.set == "Joker"
+        end, true, true) == card.ability.extras.destroy
+    end,
+    use = function (self, card, area, copier)
+        AKYRS.juice_like_tarot(card)
+        AKYRS.map(
+            AKYRS.filter_table(G.jokers.highlighted, function (_card, index)
+                return not SMODS.is_eternal(_card) and _card.ability.set == "Joker"
+            end, true, true), function (_d_c, index)
+                AKYRS.simple_event_add(function ()
+                    SMODS.add_card({ set = 'Joker', rarity = AKYRS.mod_rarity(_d_c.config.center.rarity, 1)})
+                    SMODS.destroy_cards({_d_c})
+                    return true
+                end)
+            end
+        , true)
     end
 }

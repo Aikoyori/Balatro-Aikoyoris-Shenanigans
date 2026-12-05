@@ -265,3 +265,4 @@ function CardArea:align_cards()
     end
     return x
 end
+

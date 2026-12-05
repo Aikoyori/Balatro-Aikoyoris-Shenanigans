@@ -150,6 +150,27 @@ function AKYRS.aiko_mod_startup(self)
         G.ASSET_ATLAS["akyrs_misc_overlay"], { x = 4, y = 0 })
     AKYRS.aikoyori_letters_stickers["incorrect_hc"] = Sprite(0, 0, self.CARD_W, self.CARD_H,
         G.ASSET_ATLAS["akyrs_misc_overlay"], { x = 5, y = 0 })
+
+    -- make sure the rarity is being properly culled
+    local valid_rarity = {}
+
+    for _, rarity in ipairs(AKYRS_CROSSMOD.rarity_order) do
+        if SMODS.Rarities[rarity] then
+            valid_rarity[#valid_rarity+1] = rarity
+        end
+    end
+
+    AKYRS_CROSSMOD.rarity_order = valid_rarity
+
+    local valid_rarity_equivalence = {}
+
+    for rafrom, rato in pairs(AKYRS_CROSSMOD.rarity_equivalence) do
+        if SMODS.Rarities[rafrom] and SMODS.Rarities[rato] then
+            valid_rarity_equivalence[rafrom] = rato
+        end
+    end
+
+    AKYRS_CROSSMOD.rarity_equivalence = valid_rarity_equivalence
 end
 
 
@@ -1809,7 +1830,7 @@ local rari = {
     "Common", "Uncommon", "Rare", "Legendary"
 }
 function AKYRS.rarity_map(inp)
-    return rari[inp] or inp
+    return rari[inp] or (SMODS.Rarities[inp] and inp) or 'Common'
 end
 
 function AKYRS.set_whole(cardlist, centerkey)

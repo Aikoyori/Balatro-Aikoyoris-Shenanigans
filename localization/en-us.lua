@@ -5164,7 +5164,7 @@ return {
                 name="Tier 1 Reward Tag",
                 text={
                     "Gives a free",
-                    "{C:reward}Risk Pack",
+                    "{C:reward}Reward Pack",
                 },
             },
             tag_akyrs_reward_tag_tier_2={
@@ -6170,6 +6170,49 @@ return {
                 text = {
                     {
                         "Create a random {C:dark_edition}Negative{} Joker",
+                    },
+                },
+            },
+            c_akyrs_reward_sprint = {
+                name = 'Sprint',
+                text = {
+                    {
+                        "Create a random {C:attention}Tag{} and a {C:purple}Scenario{} card",
+                        "{C:inactive}(Must have room)",
+                    },
+                },
+            },
+            c_akyrs_reward_sulfur = {
+                name = 'Sulfur',
+                text = {
+                    {
+                        "Destroys up to {C:attention}#1#{} selected cards",
+                    },
+                },
+            },
+            c_akyrs_reward_enlighten = {
+                name = 'Enlighten',
+                text = {
+                    {
+                        "Creates {C:attention}#1#{} random {C:dark_edition}Negative{} consumables",
+                        "{C:inactive}(Cannot create Reward cards)",
+                    },
+                },
+            },
+            c_akyrs_reward_legacy = {
+                name = 'Legacy',
+                text = {
+                    {
+                        "Destroy a {C:attention}random{} Joker, {C:blue}#1#{} hand size",
+                    },
+                },
+            },
+            c_akyrs_reward_rebirth = {
+                name = 'Rebirth',
+                text = {
+                    {
+                        "{C:red}Destroys {C:attention}#1#{} selected Joker",
+                        "and {C:attention}creates{} another Joker of a higher {C:attention}rarity",
                     },
                 },
             },

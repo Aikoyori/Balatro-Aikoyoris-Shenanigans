@@ -163,6 +163,6 @@ AKYRS_CROSSMOD.rarity_order = {
 }
 
 AKYRS_CROSSMOD.rarity_equivalence = {
-    ['akyrs_unique'] = 'Uncommon',
+    ['akyrs_unique'] = 'Rare',
     ['akyrs_emerald'] = 'Common',
 }

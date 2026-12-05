@@ -152,25 +152,30 @@ function AKYRS.aiko_mod_startup(self)
         G.ASSET_ATLAS["akyrs_misc_overlay"], { x = 5, y = 0 })
 
     -- make sure the rarity is being properly culled
-    local valid_rarity = {}
-
-    for _, rarity in ipairs(AKYRS_CROSSMOD.rarity_order) do
-        if SMODS.Rarities[rarity] then
-            valid_rarity[#valid_rarity+1] = rarity
-        end
-    end
-
-    AKYRS_CROSSMOD.rarity_order = valid_rarity
-
+    -- first cull so only rarity that exists in the game are in the table
     local valid_rarity_equivalence = {}
+    for rarity_category, rarities_table in pairs(AKYRS_CROSSMOD.rarity_equivalence) do
+        local rarities_actually_in_game = {}
+        for _, this_rarity_in_table in ipairs(rarities_table) do
+            if SMODS.Rarities[this_rarity_in_table] then
+                rarities_actually_in_game[#rarities_actually_in_game+1] = this_rarity_in_table
+            end
+        end
+        valid_rarity_equivalence[rarity_category] = rarities_actually_in_game
+    end
+    AKYRS_CROSSMOD.rarity_equivalence = valid_rarity_equivalence
+    -- then cull so if the table above is empty then don't include that in the final table
 
-    for rafrom, rato in pairs(AKYRS_CROSSMOD.rarity_equivalence) do
-        if SMODS.Rarities[rafrom] and SMODS.Rarities[rato] then
-            valid_rarity_equivalence[rafrom] = rato
+    local valid_rarity_order = {}
+    for _, rarity in ipairs(AKYRS_CROSSMOD.rarity_order) do
+        if AKYRS_CROSSMOD.rarity_equivalence[rarity] then
+            if #AKYRS_CROSSMOD.rarity_equivalence[rarity] > 0 then
+                valid_rarity_order[#valid_rarity_order+1] = rarity
+            end
         end
     end
+    AKYRS_CROSSMOD.rarity_order = valid_rarity_order
 
-    AKYRS_CROSSMOD.rarity_equivalence = valid_rarity_equivalence
 end
 
 

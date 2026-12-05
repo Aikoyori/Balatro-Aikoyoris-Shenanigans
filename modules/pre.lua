@@ -156,13 +156,23 @@ AKYRS_CROSSMOD.rarity_order = {
     'Common',
     'Uncommon',
     'Rare',
-    'cry_epic',
+    'akyrs_placeholder_epic',
     'Legendary',
-    'cry_exotic',
-    "entr_entropic",
+    'akyrs_placeholder_exotic',
+    'akyrs_placeholder_entropic',
 }
 
 AKYRS_CROSSMOD.rarity_equivalence = {
-    ['akyrs_unique'] = 'Rare',
-    ['akyrs_emerald'] = 'Common',
+    ['akyrs_slop'] = { 'akyrs_slop' },
+    ['Common'] = { 'Common', 'akyrs_emerald' },
+    ['Uncommon'] = { 'Uncommon', },
+    ['Rare'] = { 'Rare', 'akyrs_unique' },
+    ['akyrs_placeholder_epic'] = { 'cry_epic', },
+    ['Legendary'] = { 'Legendary', },
+    ['akyrs_placeholder_exotic'] = { 'cry_exotic', },
+    ['akyrs_placeholder_entropic'] = { 'entr_entropic', },
+}
+
+AKYRS_CROSSMOD.rarity_do_not_target = {
+    ['akyrs_unique'] = true,
 }

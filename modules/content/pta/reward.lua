@@ -487,7 +487,7 @@ AKYRS.PTA.Reward {
                 return not SMODS.is_eternal(_card) and _card.ability.set == "Joker"
             end, true, true), function (_d_c, index)
                 AKYRS.simple_event_add(function ()
-                    SMODS.add_card({ set = 'Joker', rarity = AKYRS.mod_rarity(_d_c.config.center.rarity, 1)})
+                    SMODS.add_card({ set = 'Joker', rarity = (AKYRS.mod_rarity(_d_c.config.center.rarity, 1)[1])})
                     SMODS.destroy_cards({_d_c})
                     return true
                 end)

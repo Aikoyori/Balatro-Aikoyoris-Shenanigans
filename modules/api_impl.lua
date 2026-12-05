@@ -564,5 +564,8 @@ function AKYRS.mod_rarity(rarity, mod)
     local truerarity = AKYRS.rarity_map(equivalence)
     local index = AKYRS.find_index(AKYRS_CROSSMOD.rarity_order, truerarity)
     local cropped = math.min(math.max(index + mod, 1), #AKYRS_CROSSMOD.rarity_order)
-    return AKYRS_CROSSMOD.rarity_order[cropped]
+    return AKYRS.filter_table(AKYRS_CROSSMOD.rarity_equivalence[AKYRS_CROSSMOD.rarity_order[cropped]],
+        function (rar)
+            return not AKYRS_CROSSMOD.rarity_do_not_target[rar]
+        end, true, true)
 end

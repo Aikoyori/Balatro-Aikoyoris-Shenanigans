@@ -1527,8 +1527,9 @@ return {
                 name="Risk Cards?",
                 text={
                     "Apply its listed effect",
-                    "during {C:attention}Boss Blind",
-                    "when {C:attention}used",
+                    "only during any {C:attention}Boss Blind",
+                    "after {C:attention}use",
+                    "{C:inactive}(Reward: {C:reward}#1#{C:inactive})",
                 },
             },
         },
@@ -6203,7 +6204,7 @@ return {
                 name = 'Legacy',
                 text = {
                     {
-                        "Destroy a {C:attention}random{} Joker, {C:blue}#1#{} hand size",
+                        "Destroy a {C:attention}random{} Joker, {C:dark_edition}#1#{} hand size",
                     },
                 },
             },

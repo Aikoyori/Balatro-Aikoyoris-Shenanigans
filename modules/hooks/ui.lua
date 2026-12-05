@@ -129,7 +129,7 @@ function Card:generate_UIBox_ability_table(vars)
     end
     if self.ability.set == "Risk" then
         local lx = AKYRS.DescriptionDummies['dd_akyrs_risk_cards_tooltip']
-        generate_card_ui(lx, ret)
+        generate_card_ui(lx, ret, nil, nil, nil, nil, nil, nil, self)
     end
     return ret
 end

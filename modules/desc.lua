@@ -443,8 +443,22 @@ AKYRS.DescriptionDummy{
     key = "scenario_tag_charges_decreases",
 }
 
+local reward = {
+    'p_akyrs_reward_pack_normal',
+    'p_akyrs_reward_pack_jumbo',
+    'p_akyrs_reward_pack_mega',
+    'p_akyrs_reward_pack_ultra',
+}
+
 AKYRS.DescriptionDummy{
     key = "risk_cards_tooltip",
+    loc_vars = function (self, info_queue, card)
+        return {
+            vars = {
+                localize({ type = 'name_text', set = 'Other', key = reward[card.config.center.risk_difficulty or 1] })
+            }
+        }
+    end
 }
 
 SMODS.DynaTextEffect {

@@ -998,6 +998,21 @@ function AKYRS.end_round_hook()
     end
     G.GAME.akyrs_sfc_used = nil
     
+    if G.P_BLINDS[G.GAME.round_resets.blind_choices[G.GAME.blind_on_deck]].boss then
+        for i, oneriskkey in ipairs(G.GAME.akyrs_risk_used) do
+            local risk = G.P_CENTERS[oneriskkey.key]
+            risk:risk_give_rewards(oneriskkey)
+        end
+        G.GAME.akyrs_risk_used = {}
+        G.GAME.akyrs_risk_prelude_steps = 0
+    end
+    if G.akyrs_additional_blinds then
+        AKYRS.map(G.akyrs_additional_blinds, function (item, index)
+            item:remove()
+        end)
+        G.akyrs_additional_blinds = nil
+    end
+    
     if G.playing_card then
         AKYRS.remove_dupes(G.playing_cards)
     end

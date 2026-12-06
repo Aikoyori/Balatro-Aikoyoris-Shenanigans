@@ -166,7 +166,7 @@ AKYRS.PTA.Reward {
         local amnt = #AKYRS.filter_table(G.jokers.cards or {}, function (_joker, index)
             return not _joker.edition
         end, true, true)
-        return amnt < card.ability.max_highlighted and amnt > 0
+        return amnt > 0
     end,
     use = function (self, card, area, copier)
         AKYRS.juice_like_tarot(card)

@@ -784,9 +784,6 @@ AKYRS.PTA.Risk{
         }
     end,
     risk_difficulty = 4,
-    risk_give_rewards = function (self, risk)
-        
-    end,
     use = function (self, card, area, copier)
         G.AKYRS_POOL_EXPERT_PLUS_ONLY = true
         local blind_to_start = SMODS.poll_object { type = 'Blind', seed = 'akyrs_expert_showdown'}

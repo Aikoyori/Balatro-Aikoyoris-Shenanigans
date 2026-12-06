@@ -2209,7 +2209,7 @@ function Card:use_consumeable(...)
     if G.GAME.starting_params.akyrs_inversion_deck then
         AKYRS.invert_selection(G.hand)
     end
-    if self.config.center.set == 'Risk' then
+    if self.config.center.set == 'Risk' and not self.debuff then
         AKYRS.voucher_style_text(self, {
             top_text = localize{type = 'name_text', set = "Risk", key = self.config.center.key },
             bottom_text = localize('k_akyrs_applied_ex'),

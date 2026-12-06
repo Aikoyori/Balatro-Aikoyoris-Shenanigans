@@ -4672,7 +4672,7 @@ SMODS.Joker {
         }
     end,
     calculate = function (self, card, context)
-        if context.blind_defeated and context.blind.boss then
+        if context.blind_defeated and (context.blind or {}).boss then
             return {
                 func = function()
                     card.ability.extras.used = false

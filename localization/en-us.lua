@@ -6000,8 +6000,8 @@ return {
                     },
                 },
             },
-            c_akyrs_risk_eclipse = {
-                name = 'Eclipse',
+            c_akyrs_risk_shadowing = {
+                name = 'Shadowing',
                 text = {
                     {
                         "{C:red}#1#{} Poker Hand level",

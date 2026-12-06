@@ -360,7 +360,7 @@ function AKYRS.blind_handler()
                 if (v.ability.boss_must_be_played_immediately == true) then
                     v.ability.boss_must_be_played_immediately = false
                 end
-                if (v.ability.akyrs_held_in_hand == true) then
+                if (v.ability.akyrs_held_in_hand) then
                     v.ability.akyrs_held_in_hand = false
                 end
             end

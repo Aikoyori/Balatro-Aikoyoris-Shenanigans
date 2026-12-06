@@ -414,6 +414,9 @@ AKYRS.PTA.Reward {
             }
         }
     end,
+    can_use = function (self, card)
+        return true
+    end,
     use = function (self, card, area, copier)
         AKYRS.juice_like_tarot(card)
         AKYRS.simple_event_add(function ()

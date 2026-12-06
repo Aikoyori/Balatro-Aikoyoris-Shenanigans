@@ -472,7 +472,7 @@ AKYRS.PTA.Risk{
 }
 
 AKYRS.PTA.Risk{
-    key = "risk_eclipse",
+    key = "risk_shadowing",
     atlas = "ptaRisk",
     pos = {x=2,y=1},
     config = {
@@ -743,7 +743,20 @@ AKYRS.PTA.Risk{
                         AKYRS.map(G.hand.cards, function (item, index)
                             SMODS.recalc_debuff(item)
                             item:juice_up(0.5, 0.5)
-                        end)
+                        end, true)
+                        return true
+                    end, 0)
+                end
+            }
+        end
+        if context.end_of_round and context.main_eval then
+            return {
+                func = function ()
+                    AKYRS.simple_event_add(function ()
+                        AKYRS.map(G.playing_cards, function (item, index)
+                            SMODS.recalc_debuff(item)
+                            item:juice_up(0.5, 0.5)
+                        end, true)
                         return true
                     end, 0)
                 end

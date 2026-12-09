@@ -27,6 +27,9 @@ function Card:sell_card()
     end
     if (not (AKYRS.sigmaable_areas(self.area) and self.ability.akyrs_sigma)) or (AKYRS.is_card_not_sigma(self)) then
         self.akyrs_is_being_sold = true
+        if self.ability.set == "Joker" then
+            G.GAME.akyrs_last_joker_sold = self:save()
+        end
         return cardSellHook(self)
     else
         AKYRS.nope_buzzer(self,nil,G.C.playable)

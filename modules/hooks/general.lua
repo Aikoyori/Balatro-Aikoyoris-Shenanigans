@@ -2206,6 +2206,7 @@ end
 
 local card_use_cons = Card.use_consumeable
 function Card:use_consumeable(...)
+    AKYRS.STATE_BEFORE_USE = G.STATE
     if G.GAME.starting_params.akyrs_inversion_deck then
         AKYRS.invert_selection(G.hand)
     end

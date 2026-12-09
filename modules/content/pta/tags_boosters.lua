@@ -80,7 +80,7 @@ for c, sz in ipairs({ "normal_1", "normal_2", "jumbo", "mega", "ultra" }) do
             }
         end,
         atlas = 'ptaBooster', pos = { x = c - 1, y = 1 },
-        group_key = "k_akyrs_risk_pack",
+        group_key = "k_akyrs_reward_pack",
         cost = sizer.cost,
         weight = 0,
         kind = "reward_pack",

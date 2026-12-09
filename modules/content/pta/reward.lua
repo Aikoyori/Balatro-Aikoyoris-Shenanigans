@@ -498,3 +498,134 @@ AKYRS.PTA.Reward {
         , true)
     end
 }
+
+AKYRS.PTA.Reward {
+    key = 'reward_recall',
+    atlas = "ptaReward",
+    pos = { x = 2, y = 2 },
+    config = {
+        extras = {
+        },
+    },
+    loc_vars = function (self, info_queue, card)
+        return {
+            vars = {
+                G.GAME.akyrs_last_joker_sold and localize({ type = 'name_text', key = G.GAME.akyrs_last_joker_sold.save_fields.center, set = 'Joker' }) or "???",
+            }
+        }
+    end,
+    can_use = function (self, card)
+        return G.GAME.akyrs_last_joker_sold
+    end,
+    use = function (self, card, area, copier)
+        AKYRS.juice_like_tarot(card)
+        local c = Card(card.T.x, card.T.y, G.CARD_H, G.CARD_W, nil, G.P_CENTERS.j_joker)
+        c:load(G.GAME.akyrs_last_joker_sold)
+        SMODS.add_to_deck(c)
+        G.GAME.akyrs_last_joker_sold = nil
+    end
+}
+
+AKYRS.PTA.Reward {
+    key = 'reward_meld',
+    atlas = "ptaReward",
+    pos = { x = 3, y = 2 },
+    config = {
+        extras = {
+            others = 2
+        },
+    },
+    loc_vars = function (self, info_queue, card)
+        return {
+            vars = {
+                card.ability.extras.others
+            }
+        }
+    end,
+    can_use = function (self, card)
+        return #G.hand.highlighted == 1
+    end,
+    use = function (self, card, area, copier)
+        AKYRS.juice_like_tarot(card)
+        ---@type Card
+        local card_selected = G.hand.highlighted[1]
+        local candidates = AKYRS.filter_table(G.hand.cards, function (item, index)
+            return item ~= card_selected
+        end, true, true)
+        local cards_to_convert = AKYRS.pseudorandom_elements( candidates , card.ability.extras.others )
+        AKYRS.do_things_to_card(cards_to_convert, function (_card, index)
+            if SMODS.has_no_rank(card_selected) then
+                AKYRS.set_special_card_type(_card, 'suit')
+            else
+                local rank = card_selected.base.value
+                SMODS.change_base(_card, nil, rank)
+            end
+        end)
+    end
+}
+
+AKYRS.PTA.Reward {
+    key = 'reward_harmony',
+    atlas = "ptaReward",
+    pos = { x = 4, y = 2 },
+    config = {
+
+    },
+    can_use = function (self, card)
+        return G.hand.cards and #G.hand.cards > 0
+    end,
+    use = function (self, card, area, copier)
+        AKYRS.juice_like_tarot(card)
+        local harmory = SMODS.poll_object { type = "Enhanced", seed = 'akyrs_reward_harmony' }
+        AKYRS.do_things_to_card(G.hand.cards, function (_card, index)
+            _card:set_ability(G.P_CENTERS[harmory])
+        end)
+    end
+}
+
+AKYRS.PTA.Reward {
+    key = 'reward_mind',
+    set = 'Spectral',
+    atlas = "ptaReward",
+    pos = { x = 0, y = 5 },
+    soul_pos = { x = 1, y = 5},
+    soul_rate = 0.005,
+    config = {
+        choose = 1,
+        extra = 2,
+    },
+    loc_vars = function (self, info_queue, card)
+        return {
+            vars = {
+                card.ability.choose,
+                card.ability.extra,
+            }
+        }
+    end,
+    use = function (self, card, area, copier)
+        AKYRS.juice_like_tarot(card)
+        card.ability.set = "Booster"
+        AKYRS.simple_event_add(function ()
+            G.STATE = (G.GAME.blind.in_blind and G.STATE ~= G.STATES.ROUND_EVAL) and G.STATES.SELECTING_HAND or AKYRS.STATE_BEFORE_USE
+            card.cost = 0
+            card:open()
+            return true
+        end, 0)
+    end,
+    can_use = function (self, card)
+        return true
+    end,
+    update_pack = SMODS.Booster.update_pack,
+    create_UIBox = SMODS.Booster.create_UIBox,
+    group_key = "k_akyrs_reward_pack",
+    cost = 25,
+    weight = 0,
+    kind = "reward_pack",
+    draw_hand = false,
+    create_card = function (self, card, i) 
+        return SMODS.create_card { set = 'Joker', rarity = 'Legendary' }
+    end,
+    ease_background_colour = function(self)
+        ease_background_colour({ new_colour = G.C.SET.Reward, special_colour = G.C.SECONDARY_SET.Reward})
+    end,
+}

@@ -5002,6 +5002,16 @@ return {
                     {
                         "Replace {C:attention}upcoming{} boss blind",
                         "with {C:attention}Expert or Higher{} bosses",
+                        "for a {C:dark_edition}Negative{} {C:purple}Mind",
+                    },
+                },
+            },
+            c_akyrs_reward_mind = {
+                name = 'Mind',
+                text = {
+                    {
+                        "Choose {C:attention}#1#{} of up to {C:attention}#2#",
+                        "{C:purple}Legendary Jokers",
                     },
                 },
             },
@@ -6217,6 +6227,35 @@ return {
                     },
                 },
             },
+            c_akyrs_reward_recall = {
+                name = 'Recall',
+                text = {
+                    {
+                        "Create an {C:attention}exact copy{}",
+                        "of the Joker you {C:attention}most recently sold",
+                        "{C:inactive}(Does not need room)",
+                        "{C:inactive}(Creating {C:attention}#1#{C:inactive})",
+                    },
+                },
+            },
+            c_akyrs_reward_meld = {
+                name = 'Meld',
+                text = {
+                    {
+                        "Select a card to have its {C:attention}rank",
+                        "be applied to {C:attention}#1#{} other cards in hand",
+                    },
+                },
+            },
+            c_akyrs_reward_harmony = {
+                name = 'Harmony',
+                text = {
+                    {
+                        "Converts all cards in hand into",
+                        "a single random {C:attention}enhancement{}",
+                    },
+                },
+            },
         },
     },
     misc = {
@@ -6803,6 +6842,8 @@ return {
                 {"Avant Garde"},
                 {"aikonanigans"},
                 {"Best of Aiko"},
+                {"Aikoyori's", "Terrible Additions"},
+                {"AikoTA"},
             },
             flavour_text = {
                 {"now with 1000% more aliases!",},

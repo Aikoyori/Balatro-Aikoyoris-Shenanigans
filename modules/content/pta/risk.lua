@@ -778,10 +778,14 @@ AKYRS.PTA.Risk{
     },
     akyrs_originally_from_pta = true,
     loc_vars = function (self, info_queue, risk)
+        info_queue[#info_queue+1] = G.P_CENTERS.c_akyrs_reward_mind
         return {
             vars = {
             }
         }
+    end,
+    risk_give_rewards = function (self, risk)
+        SMODS.add_card({ key = 'c_akyrs_reward_mind', edition = 'e_negative'})
     end,
     risk_difficulty = 4,
     use = function (self, card, area, copier)

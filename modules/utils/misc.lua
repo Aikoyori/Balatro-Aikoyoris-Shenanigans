@@ -960,11 +960,12 @@ function AKYRS.do_things_to_card(cards, func, config, queue) -- func(card)
 end
 
 ---A function to randomly pick a number of elements from a table, note that this should be a list
----@param _table table table to pick elements from
+---@generic T
+---@param tables T[] table to pick elements from
 ---@param count integer how many things do you want to pick
 ---@param seed? any seed for randomisation
 ---@param args? any pseudorandom_element args
----@return table
+---@return T[]
 function AKYRS.pseudorandom_elements(tables, count, seed, args)
     if not count then count = 1 end
     local outp = {}
@@ -1543,11 +1544,14 @@ end
 
 
 ---a function to return a filtered table based on `predicate`'s condition'
----@param tbl table a table to filter through
----@param predicate fun(item:any, index:integer) a function that, when returned true, will keep the element in the return table
+---@generic T list type
+---@overload fun(tbl: ({[any]: T} | T[]), predicate: fun(item: T, index:integer): boolean, ordered_in: boolean, ordered_out: true ): T[]
+---@overload fun(tbl: ({[any]: T} | T[]), predicate: fun(item: T, index:integer): boolean, ordered_in: boolean, ordered_out: false ): { [any]: T }
+---@param tbl ({ [any]: T } | T[]) a table to filter through
+---@param predicate fun(item: T, index:integer): boolean a function that, when returned true, will keep the element in the return table
 ---@param ordered_in boolean indicate if the input table is a list
 ---@param ordered_out boolean indicate if the output table should be a list
----@return table
+---@return ({ [any]: T } | T[])
 function AKYRS.filter_table(tbl, predicate, ordered_in, ordered_out)
     if not tbl or not predicate then return {} end
     if #tbl == 0 and ordered_in then return {} end
@@ -1578,9 +1582,13 @@ end
 
 ---a function to return a filtered table based on `predicate`'s condition'
 -- predicate expect a return of new value
----@param tbl table a table to map through
----@param predicate fun(item:any, index:integer) a function that returns value, can return second to change the key
+---@generic T type anything
+---@generic R return type
+---@generic Q return index type
+---@param tbl T[] a table to map through
+---@param predicate fun(item:T, index: Q): value: R, key: Q a function that returns value, can return second to change the key
 ---@param ordered_in boolean indicate if the input table is a list
+---@return table<Q, R>
 function AKYRS.map(tbl, predicate, ordered_in)
     if not tbl or not predicate then return {} end
     if #tbl == 0 and ordered_in then return {} end
@@ -1683,7 +1691,10 @@ end
 
 -- apparently i have to do filo
 
-
+---@generic T
+---@param tblx T[]
+---@param seed any
+---@return T[]
 AKYRS.scramble_list = function(tblx, seed)
     local keys = {}
     local values = {}
@@ -1987,7 +1998,7 @@ end
 
 function AKYRS.update_blind_select_column(col, delay, callbacks)
     local ch = AKYRS.capitalize(col)
-    if not G.blind_select_opts[col] then return end
+    if not G.blind_select_opts or not G.blind_select_opts[col] then return end
     if G.STATE ~= G.STATES.BLIND_SELECT then return end
     stop_use()
     G.CONTROLLER.locks.boss_reroll = true

@@ -414,17 +414,23 @@ SMODS.Consumable{
     end,
     use = function (self, card, area, copier)
         AKYRS.juice_like_tarot(card)
+        ---@type Card[]
+        G.hand.cards = G.hand.cards
         local candidates = AKYRS.filter_table(G.hand.cards, function (ct)
             return not SMODS.has_no_rank(ct) and not SMODS.has_no_suit(ct) 
         end, true, true)
         local ranks = AKYRS.map(candidates, function (v, k)
-            return v.config.card
+            return v.base.value
         end)
-        local shuffled = AKYRS.scramble_list(ranks, "akyrs_replicant_im")
+        local suits = AKYRS.map(candidates, function (v, k)
+            return v.base.suit
+        end)
+        local shuffled_r = AKYRS.scramble_list(ranks, "akyrs_replicant_im1")
+        local shuffled_s = AKYRS.scramble_list(suits, "akyrs_replicant_im2")
         AKYRS.do_things_to_card(candidates,
             function (cx, inde)
                 cx.AKYRS_NULL_STAYS = true
-                cx:set_base(shuffled[inde])
+                SMODS.change_base(cx, shuffled_s[inde], shuffled_r[inde])
                 cx.AKYRS_NULL_STAYS = false
             end
         )

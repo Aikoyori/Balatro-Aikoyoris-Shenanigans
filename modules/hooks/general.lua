@@ -1704,7 +1704,7 @@ function CardArea:align_cards()
         if G[ar] == self then is_sortable_area = true break end
     end
     if self.config and self.config.type and (AKYRS.types_to_sort_sticker[self.config.type] or is_sortable_area) then
-        table.sort(self.cards, function (a, b) return a.T.x + a.T.w/2 - 100*(a.pinned and a.sort_id or a.akyrs_pinned_right and 1e200 or 0) < b.T.x + b.T.w/2 - 100*(b.pinned and b.sort_id or b.akyrs_pinned_right and 1e200 or 0) end)
+        table.sort(self.cards, function (a, b) return a.T.x + a.T.w/2 - 100*(a.pinned and a.sort_id or a.ability.akyrs_pinned_right and (#self.cards - a.sort_id) or 0) < b.T.x + b.T.w/2 - 100*(b.pinned and b.sort_id or b.ability.akyrs_pinned_right and (#self.cards - b.sort_id) or 0) end)
     end
 
     if G.GAME.akyrs_ultimate_freedom and not self.states.collide.can then

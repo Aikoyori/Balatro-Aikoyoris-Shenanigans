@@ -202,7 +202,12 @@ SMODS.Consumable{
             function ()
                 for i = 1, card.ability.extra do
                     local c = SMODS.add_card{ area = G.hand, set = "Base", seal = SMODS.poll_seal({guaranteed = true,}), rank = "King" }
-                    c[pseudorandom_element({'pinned', 'akyrs_pinned_right'}, 'akyrs_kingpin_side')] = true
+                    local pinned = pseudorandom_element({'left', 'right'}, 'akyrs_kingpin_side')
+                    if pinned == 'left' then
+                        c.pinned = true
+                    else
+                        c.ability.akyrs_pinned_right = true
+                    end
                     c:juice_up(0.3,0.3)
                 end
                 return true

@@ -3073,7 +3073,7 @@ SMODS.Joker {
 
     config = {
         extras = {
-            score_xbase = 0.03
+            score_xbase = 0.1
         }
     },
     rarity = 2,
@@ -3086,7 +3086,7 @@ SMODS.Joker {
         }
     end,
     calculate = function (self, card, context)
-        if context.individual and context.poker_hands and next(context.poker_hands["Two Pair"]) and context.cardarea == G.hand then
+        if context.joker_main and context.poker_hands and next(context.poker_hands["Two Pair"]) then
             return {
                 score = card.ability.extras.score_xbase * (G.GAME.blind.chips or 0)
             }
@@ -3284,7 +3284,7 @@ SMODS.Joker {
     pools = { ["Vocaloid"] = true, },
     config = {
         extras = {
-            gain = 0.3,
+            gain = 0.7,
             lose = 0.1,
             xscore = 1,
         },

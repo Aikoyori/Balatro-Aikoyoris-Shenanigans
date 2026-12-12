@@ -268,7 +268,7 @@ AKYRS.PTA.Reward {
         for vouki, tf in pairs(G.GAME.used_vouchers) do
             for i, voucher_to_check in ipairs(G.P_CENTER_POOLS.Voucher) do
                 if voucher_to_check.requires and next(voucher_to_check.requires) then
-                    if AKYRS.is_in_table(voucher_to_check.requires, vouki) then
+                    if AKYRS.is_in_table(voucher_to_check.requires, vouki) and not G.GAME.used_vouchers[vouki] then
                         voucher_with_upgrades[#voucher_with_upgrades+1] = vouki
                     end
                 end
@@ -285,7 +285,7 @@ AKYRS.PTA.Reward {
             for vouki, tf in pairs(G.GAME.used_vouchers) do
                 for i, voucher_to_check in ipairs(G.P_CENTER_POOLS.Voucher) do
                     if voucher_to_check.requires and next(voucher_to_check.requires) then
-                        if AKYRS.is_in_table(voucher_to_check.requires, vouki) then
+                        if AKYRS.is_in_table(voucher_to_check.requires, vouki) and not G.GAME.used_vouchers[vouki] then
                             voucher_with_upgrades[#voucher_with_upgrades+1] = voucher_to_check.key
                         end
                     end

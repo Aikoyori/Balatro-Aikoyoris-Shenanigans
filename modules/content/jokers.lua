@@ -3284,8 +3284,8 @@ SMODS.Joker {
     pools = { ["Vocaloid"] = true, },
     config = {
         extras = {
-            gain = 0.7,
-            lose = 0.1,
+            gain = 0.3,
+            lose = 0.7,
             xscore = 1,
         },
     },

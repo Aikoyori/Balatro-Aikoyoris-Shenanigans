@@ -493,11 +493,9 @@ AKYRS.PTA.Risk{
         if context.debuff_hand then
             table.sort( G.hand.highlighted, AKYRS.hand_sort_function )
             if G.GAME.hands[context.scoring_name].level > 1 then
-                if not context.check then
-                    return {
-                        level_up = -risk.ability.extras.lvl,
-                    }
-                end
+                return {
+                    level_up = -risk.ability.extras.lvl,
+                }
             end
         end
     end

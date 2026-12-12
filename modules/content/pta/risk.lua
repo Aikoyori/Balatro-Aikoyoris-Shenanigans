@@ -490,12 +490,15 @@ AKYRS.PTA.Risk{
     end,
     risk_difficulty = 2,
     risk_calculate = function (self, risk, context)
-        if context.before then
+        if context.debuff_hand then
             table.sort( G.hand.highlighted, AKYRS.hand_sort_function )
-            local text, _ = G.FUNCS.get_poker_hand_info(G.hand.highlighted)
-            return {
-                level_up = -risk.ability.extras.lvl,
-            }
+            if G.GAME.hands[context.scoring_name].level > 1 then
+                if not context.check then
+                    return {
+                        level_up = -risk.ability.extras.lvl,
+                    }
+                end
+            end
         end
     end
 }

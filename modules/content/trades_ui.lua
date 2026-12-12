@@ -4,12 +4,15 @@ AKYRS.set_to_emerald_sell_cost = {
     Spectral = 3,
     Scenario = 4,
     Replicant = 5,
+    Risk = 4,
+    Reward = 10,
 }
 
 AKYRS.set_to_emerald_buy_cost = {
     Spectral = 12,
     Scenario = 10,
     Replicant = 14,
+    Reward = 16,
 }
 
 AKYRS.determine_emerald_buy_cost = function (center)

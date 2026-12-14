@@ -9,9 +9,15 @@ target = "game.lua"
 pattern = """Game = Object:extend()"""
 position = "after"
 payload = """
+-- for other mods to put stuff in before my mod actually loads
 AKYRS_CROSSMOD = {}
 AKYRS_CROSSMOD.suit_to_atlas_map = {}
 AKYRS_CROSSMOD.rank_to_atlas_map = {}
+AKYRS_CROSSMOD.source_to_allow_rewards = {
+    akyrs_reward_boosters = true,
+    akyrs_villager_shop = true,
+    akyrs_maxwell_card = true,
+}
 function akyrs_unpack_unordered_recursive(tbl, key)
     local new_key, value = next(tbl, key)
     if new_key == nil then return end

@@ -104,7 +104,7 @@ AKYRS.generate_singular_deal = function ( typ )
         return AKYRS.filter_table(pool, function (item, index)
             return item.key ~= "j_akyrs_emerald"
         end, true, true)
-    end, seed = 'akyrs_villager_merchant_deals' }
+    end, seed = 'akyrs_villager_merchant_deals', append = 'akyrs_villager_shop' }
     return { key = key, cost = AKYRS.determine_emerald_buy_cost(G.P_CENTERS[key]) }
 end
 

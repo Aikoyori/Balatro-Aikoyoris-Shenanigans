@@ -403,6 +403,10 @@ function SMODS.add_to_pool(proto, args)
     if AKYRS.get_assist_config('no_aikoshen_content', false) and proto.mod == AKYRS then
         return false
     end
+    --print(args)
+    if proto.set == 'Reward' and not (G.AKYRS_REWARD_IS_IN_POOL or AKYRS_CROSSMOD.source_to_allow_rewards[args.source or 'no']) then
+        return false
+    end
     if proto.set == 'Blind' and G.AKYRS_POOL_EXPERT_PLUS_ONLY then
         if (proto.debuff or {}).akyrs_blind_difficulty then
             return true, { akyrs_allow_all_bosses_regardless = true }

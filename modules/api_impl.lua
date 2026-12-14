@@ -328,12 +328,16 @@ AKYRS.plural_centers = function(word)
     if word == "jokers" then return "joker" end
     if word == "cards" then return "card" end
     if word == "enhanceds" then return "enhanced" end
+    if word == "celestials" then return "celestial" end
     if word == "vouchers" then return "voucher" end
     if word == "tarots" then return "tarot" end
     if word == "planets" then return "planet" end
     if word == "spectrals" then return "spectral" end
     if word == "umbrals" then return "umbral" end
     if word == "replicants" then return "replicant" end
+    if word == "risks" then return "risk" end
+    if word == "rewards" then return "reward" end
+    if word == "scenarios" then return "scenarios" end
     if AKYRS.other_mods_plural_centers(word) then return AKYRS.other_mods_plural_centers(word) end
     return nil
 end
@@ -344,66 +348,55 @@ function AKYRS.is_star(center_key)
     return AKYRS.other_mods_is_star(center_key)
 end
 
-function AKYRS.maxwell_card_to_area_map(word)
-    local count = 1
-    local center = G.P_CENTER_POOLS.Tarot
-    local area = G.consumeables
-    local centerName = nil
+function AKYRS.maxwell_to_set(word)
     if word == "joker" or word == "jokers" then
-        area = G.jokers
-        center = G.P_CENTER_POOLS.Joker
-        centerName = "Joker"
+        return 'Joker'
     end
     if word == "card" or word == "cards" then
-        area = G.deck
-        center = G.P_CARDS
-        centerName = "Cards"
+        return 'Playing Card'
     end
     if word == "enhanced" or word == "enhanceds"  then
-        area = G.deck
-        center = G.P_CENTER_POOLS.Enhanced
+        return 'Enhanced'
     end
     if word == "tarot" or word == "tarots" then
-        area = G.consumeables
-        center = G.P_CENTER_POOLS.Tarot
-        centerName = "Tarot"
+        return 'Tarot'
     end
-    if word == "planet" or word == "planets" then
-        area = G.consumeables
-        center = G.P_CENTER_POOLS.Planet
-        centerName = "Planet"
+    if word == "planet" or word == "planets" or word == 'celestial' or word == 'celestials' then
+        return 'Planet'
     end
     if word == "spectral" or word == "spectrals" then
-        area = G.consumeables
-        center = G.P_CENTER_POOLS.Spectral
-        centerName = "Spectral"
+        return "Spectral"
     end
     if word == "umbral" or word == "umbrals" then
-        area = G.consumeables
-        center = G.P_CENTER_POOLS.Umbral
-        centerName = "Umbral"
+        return "Umbral"
+    end
+    if word == "risk" or word == "risks" then
+        return "Risk"
+    end
+    if word == "reward" or word == "rewards" then
+        return "Reward"
+    end
+    if word == "scenario" or word == "scenarios" then
+        return "Scenario"
     end
     if AKYRS.other_mods_maxwell_card_to_area_map(word) then
-        area, center, centerName = AKYRS.other_mods_maxwell_card_to_area_map(word)
+        return AKYRS.other_mods_maxwell_card_to_area_map(word)
     end
-    if AKYRS.plural_centers(word) then
-        count = count + pseudorandom(pseudoseed("maniwishiwassleeping"),0,9)
-    end
-    return center,area,count,centerName
+    return nil
 end
 
 -- why the fuck is it in an if else !!! WTF???
 
 function AKYRS.maxwell_word_to_edition_map(word)
-    if word == "neg" or word == "negs" or word == "negative" or word == "negatives" then return "Negative","e_negative" end
-    if word == "holo" or word == "holos" or word == "holographic" or word == "holographics" then return "Holographic","e_holo" end
-    if word == "poly" or word == "polies" or word == "polychrome" or word == "polychromes" then return "Polychrome","e_polychrome" end
-    if word == "foil" or word == "foils" or word == "foiled" or word == "foileds" then return "Foil","e_foil" end
-    if word == "sliced" then return "akyrs_sliced","e_akyrs_sliced" end
-    if word == "noir" then return "akyrs_noire","e_akyrs_noire" end
-    if word == "texel" then return "akyrs_texelated","e_akyrs_texelated" end
-    if word == "burnt" or word == "burned" or word == "flame" then return "akyrs_burnt","e_akyrs_burnt" end
-    if word == "charged" or word == "powered" or word == "energized" or word == "energised" then return "akyrs_charged","e_akyrs_charged" end
+    if word == "neg" or word == "negs" or word == "negative" or word == "negatives" then return "e_negative" end
+    if word == "holo" or word == "holos" or word == "holographic" or word == "holographics" then return "e_holo" end
+    if word == "poly" or word == "polies" or word == "polychrome" or word == "polychromes" then return "e_polychrome" end
+    if word == "foil" or word == "foils" or word == "foiled" or word == "foileds" then return "e_foil" end
+    if word == "sliced" then return "e_akyrs_sliced" end
+    if word == "noir" then return "e_akyrs_noire" end
+    if word == "texel" then return "e_akyrs_texelated" end
+    if word == "burnt" or word == "burned" or word == "flame" then return "e_akyrs_burnt" end
+    if word == "charged" or word == "powered" or word == "energized" or word == "energised" then return "e_akyrs_charged" end
     if AKYRS.other_mods_word_to_edition_map(word) then return AKYRS.other_mods_word_to_edition_map(word) end
     return nil,nil
 end
@@ -505,10 +498,10 @@ end
 
 function AKYRS.maxwell_enhance_card(enhancement, context)
     local axd = AKYRS.capitalize(enhancement)
-    local da,baby = AKYRS.maxwell_word_to_edition_map(enhancement)
+    local baby = AKYRS.maxwell_word_to_edition_map(enhancement)
     --print(da)
     --print(baby)
-    if (da) then
+    if (baby) then
         context.other_card:set_edition(baby, false, false)
     end
 
@@ -520,34 +513,23 @@ end
 
 function AKYRS.maxwell_generate_card(cardtype, context)
 
-    local center,area,count,name = AKYRS.maxwell_card_to_area_map(string.lower(cardtype))
-    for i = 1, count do
-        if name == "Cards" then
-            local front = pseudorandom_element(G.P_CARDS, pseudoseed('akyrs:maxwell'))
-            local carder = Card(G.deck.T.x, G.deck.T.y, G.CARD_W, G.CARD_H, front, G.P_CENTERS['c_base'], {playing_card = G.playing_card})
-            area:emplace(carder)
-            table.insert(G.playing_cards, carder)
-        elseif area == G.deck then
-            local front = pseudorandom_element(G.P_CARDS, pseudoseed('akyrs:maxwell'))
-            local carder = Card(G.deck.T.x, G.deck.T.y, G.CARD_W, G.CARD_H, front, pseudorandom_element(G.P_CENTER_POOLS.Enhanced,pseudoseed("maxwellrandom")), {playing_card = G.playing_card})
-            area:emplace(carder)
-            table.insert(G.playing_cards, carder)
-        elseif name then
-            --print(cardtype)
-            --print(name)
-            pcall(function()
-                if area and AKYRS.has_room(area) then
-                    
-                    local carder = create_card(name, area, nil, nil, nil, nil, nil, 'akyrs:maxwell')
-                    if carder then
-                        area:emplace(carder)
-                    end
+    local set = AKYRS.maxwell_to_set(string.lower(cardtype))
+    if set then
+        local count = AKYRS.plural_centers(string.lower(cardtype)) and pseudorandom(pseudoseed("maniwishiwassleeping"),2,9) or 1
+        for i = 1, count do
+            AKYRS.simple_event_add(function ()
+                local area = AKYRS.get_area_for_set(set)
+                if AKYRS.has_room(area) then
+                    SMODS.add_card({ area = area, set = set, guaranteed = true, seed = 'akyrs_maxwell_card', key_append = 'akyrs_maxwell_card' })
                 end
-            end)
-        end 
+                return true
+            end, 0)
+        end
     end
 
 end
+
+-- wtf is the purpose of this function i wrote on apparently july 25th of 20 fucking 25
 
 function AKYRS.scenario_modifiers(value, typer)
     G.GAME.AKYRS_SCENARIOS = G.GAME.AKYRS_SCENARIOS or {}

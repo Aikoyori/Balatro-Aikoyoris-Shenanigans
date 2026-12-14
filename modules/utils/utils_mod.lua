@@ -1613,12 +1613,20 @@ AKYRS.bind_to_random_card = function (card, force_clear)
 end
 
 AKYRS.get_area_for_card = function (card)
+    return AKYRS.get_area_for_set(card.ability.set, card)
+end
+
+AKYRS.to_the_consumable_it_goes = {
+    Scenario = true
+}
+AKYRS.get_area_for_set = function (set, card)
     local area
-    local is_playing_card = SMODS.is_playing_card(card) or card.ability.set == "Base" or card.ability.set == "Enhanced"
+    local set = set or ((card or {}).ability or {}).set
+    local is_playing_card = (set == "Base" or set == "Enhanced")
     if is_playing_card then
         area = area or G.deck
     end
-    if not area and (SMODS.ConsumableTypes[card.ability.set] or card.ability.consumeable) then
+    if not area and ((SMODS.ConsumableTypes[set]) or AKYRS.to_the_consumable_it_goes[set]) then
         area = G.consumeables
     end
     area = area or G.jokers

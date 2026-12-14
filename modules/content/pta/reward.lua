@@ -419,10 +419,12 @@ AKYRS.PTA.Reward {
     end,
     use = function (self, card, area, copier)
         AKYRS.juice_like_tarot(card)
-        AKYRS.simple_event_add(function ()
-            SMODS.add_card({ set = 'Consumeables', seed = 'akyrs_reward_enlighten_consumeable', area = G.consumeables, edition = 'e_negative' })
-            return true
-        end)
+        for i = 1, card.ability.extras.copies do
+            AKYRS.simple_event_add(function ()
+                SMODS.add_card({ set = 'Consumeables', seed = 'akyrs_reward_enlighten_consumeable', area = G.consumeables, edition = 'e_negative' })
+                return true
+            end)
+        end
     end
 }
 
@@ -576,7 +578,7 @@ AKYRS.PTA.Reward {
     end,
     use = function (self, card, area, copier)
         AKYRS.juice_like_tarot(card)
-        local harmory = SMODS.poll_object { type = "Enhanced", seed = 'akyrs_reward_harmony' }
+        local harmory = SMODS.poll_object { type = "Enhanced", seed = 'akyrs_reward_harmony', guaranteed = true }
         AKYRS.do_things_to_card(G.hand.cards, function (_card, index)
             _card:set_ability(G.P_CENTERS[harmory])
         end)

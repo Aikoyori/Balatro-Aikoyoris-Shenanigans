@@ -151,7 +151,12 @@ AKYRS.add_blind_extra_info = function(blind,ability_text_table,extras)
         if blind.debuff.akyrs_cannot_be_skipped and not hide.no_overriding then
             AKYRS.generate_icon_blinds("no_skipping",data)
         end
-        AKYRS.other_mods_blind_icons(blind,ability_text_table,extras, data)
+        for _, mod in ipairs(SMODS.mod_list) do
+            if mod.akyrs_mod_blind_icons then
+                mod.akyrs_mod_blind_icons(blind,ability_text_table,extras, data)
+            end
+        end
+        AKYRS_CROSSMOD.other_mods_blind_icons(blind,ability_text_table,extras, data)
     end
     if z and #z > 0 and blind and ability_text_table then
         local xd = {
@@ -194,8 +199,17 @@ function AKYRS.get_sprite_for_letter(card, letter) -- quote on quote, can actual
         local i = AKYRS.non_letter_symbols_reverse[letter]
         return G.ASSET_ATLAS["akyrs_lettersStickers"], { x = (i - 1) % 10, y = 7 + math.floor((i - 1) / 10) }
     end
-    if AKYRS.other_mods_get_sprite_for_letter(card, letter) then
-        return AKYRS.other_mods_get_sprite_for_letter(card, letter)
+    
+    for _, mod in ipairs(SMODS.mod_list) do
+        if mod.akyrs_get_sprite_for_letter then
+            local v = mod.akyrs_get_sprite_for_letter(card, letter)
+            if v then
+                return v
+            end
+        end
+    end
+    if AKYRS_CROSSMOD.other_mods_get_sprite_for_letter(card, letter) then
+        return AKYRS_CROSSMOD.other_mods_get_sprite_for_letter(card, letter)
     end
 end
 
@@ -218,7 +232,15 @@ AKYRS.blind_icons_data = function (key)
     if key == "endless_blind" then   return  G.ASSET_ATLAS["akyrs_aikoyoriMiscIcons"], { x = 9, y = 1}, "akyrs" end
     if key == "no_overriding" then   return  G.ASSET_ATLAS["akyrs_aikoyoriMiscIcons"], { x = 1, y = 2}, "akyrs" end
     if key == "no_skipping" then     return  G.ASSET_ATLAS["akyrs_aikoyoriMiscIcons"], { x = 2, y = 2}, "akyrs" end
-    if AKYRS.other_mods_blind_icons_pos(key) then return AKYRS.other_mods_blind_icons_pos(key) end
+    for _, mod in ipairs(SMODS.mod_list) do
+        if mod.akyrs_blind_icons_data then
+            local v = {mod.akyrs_blind_icons_data(key)}
+            if v[1] then
+                return unpack(v)
+            end
+        end
+    end
+    if AKYRS_CROSSMOD.other_mods_blind_icons_pos(key) then return AKYRS_CROSSMOD.other_mods_blind_icons_pos(key) end
     return G.ASSET_ATLAS["akyrs_aikoyoriMiscIcons"], {x = 9, y = 9}, "akyrs"
 end
 
@@ -260,8 +282,8 @@ AKYRS.suit_to_atlas = function (suit_key, card)
     if SMODS.Suits[suit_key] and SMODS.Suits[suit_key].akyrs_pure_suit_atlas then
         return G.ASSET_ATLAS[SMODS.Suits[suit_key].akyrs_pure_suit_atlas.atlas_key], SMODS.Suits[suit_key].akyrs_pure_suit_atlas.pos 
     end
-    if AKYRS.other_mods_suit_to_atlas(suit_key, card) then
-        return AKYRS.other_mods_suit_to_atlas(suit_key, card)
+    if AKYRS_CROSSMOD.other_mods_suit_to_atlas(suit_key, card) then
+        return AKYRS_CROSSMOD.other_mods_suit_to_atlas(suit_key, card)
     end
     if AKYRS_CROSSMOD.suit_to_atlas_map[suit_key] then
         local t = AKYRS_CROSSMOD.suit_to_atlas_map[suit_key]
@@ -303,8 +325,8 @@ AKYRS.rank_to_atlas = function (rank_key, card)
     if tonumber(rank_key) and (tonumber(rank_key) == tonumber(rank_key)) and tonumber(rank_key) >= 2 and tonumber(rank_key) <= 10 then
         return G.ASSET_ATLAS['akyrs_rank_suit_cards'], { x = 11 - tonumber(rank_key), y = 1}
     end
-    if AKYRS.other_mods_rank_to_atlas(rank_key, card) then
-        return AKYRS.other_mods_rank_to_atlas(rank_key, card)
+    if AKYRS_CROSSMOD.other_mods_rank_to_atlas(rank_key, card) then
+        return AKYRS_CROSSMOD.other_mods_rank_to_atlas(rank_key, card)
     end
     if AKYRS_CROSSMOD.rank_to_atlas_map[rank_key] then
         local t = AKYRS_CROSSMOD.rank_to_atlas_map[rank_key]
@@ -353,7 +375,7 @@ end
 function AKYRS.is_star(center_key)
     if center_key == "c_star" then return true end
     if center_key == "c_mf_rot_star" then return true end
-    return AKYRS.other_mods_is_star(center_key)
+    return AKYRS_CROSSMOD.other_mods_is_star(center_key)
 end
 
 function AKYRS.maxwell_to_set(word)

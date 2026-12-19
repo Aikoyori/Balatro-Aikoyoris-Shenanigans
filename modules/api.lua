@@ -2,12 +2,12 @@
 
 
 
-AKYRS.other_mods_blind_icons = function(blind,ability_text_table,extras,data)
+AKYRS_CROSSMOD.other_mods_blind_icons = function(blind,ability_text_table,extras,data)
 end
 
 
 -- for custom blind icons
-AKYRS.other_mods_blind_icons_pos = function(key)
+AKYRS_CROSSMOD.other_mods_blind_icons_pos = function(key)
 end
 
 -- this should return 3 things

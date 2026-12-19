@@ -338,7 +338,15 @@ AKYRS.plural_centers = function(word)
     if word == "risks" then return "risk" end
     if word == "rewards" then return "reward" end
     if word == "scenarios" then return "scenarios" end
-    if AKYRS.other_mods_plural_centers(word) then return AKYRS.other_mods_plural_centers(word) end
+    for _, mod in ipairs(SMODS.mod_list) do
+        if mod.akyrs_plural_centers then
+            local v = mod.akyrs_plural_centers(word)
+            if v then
+                return v
+            end
+        end
+    end
+    if AKYRS_CROSSMOD.other_mods_plural_centers(word) then return AKYRS_CROSSMOD.other_mods_plural_centers(word) end
     return nil
 end
 
@@ -379,8 +387,16 @@ function AKYRS.maxwell_to_set(word)
     if word == "scenario" or word == "scenarios" then
         return "Scenario"
     end
-    if AKYRS.other_mods_maxwell_card_to_area_map(word) then
-        return AKYRS.other_mods_maxwell_card_to_area_map(word)
+    for _, mod in ipairs(SMODS.mod_list) do
+        if mod.akyrs_maxwell_to_set then
+            local v = mod.akyrs_maxwell_to_set(word)
+            if v then
+                return v
+            end
+        end
+    end
+    if AKYRS_CROSSMOD.other_mods_maxwell_to_set(word) then
+        return AKYRS_CROSSMOD.other_mods_maxwell_to_set(word)
     end
     return nil
 end
@@ -397,7 +413,7 @@ function AKYRS.maxwell_word_to_edition_map(word)
     if word == "texel" then return "e_akyrs_texelated" end
     if word == "burnt" or word == "burned" or word == "flame" then return "e_akyrs_burnt" end
     if word == "charged" or word == "powered" or word == "energized" or word == "energised" then return "e_akyrs_charged" end
-    if AKYRS.other_mods_word_to_edition_map(word) then return AKYRS.other_mods_word_to_edition_map(word) end
+    if AKYRS_CROSSMOD.other_mods_word_to_edition_map(word) then return AKYRS_CROSSMOD.other_mods_word_to_edition_map(word) end
     return nil,nil
 end
 
@@ -489,8 +505,16 @@ function AKYRS.maxwell_word_to_enhancement_map(word)
     if word == "nightshade" then
         return G.P_CENTERS["m_akyrs_nightshade_card"]
     end
-    if AKYRS.other_mods_word_to_enhancement_map(word) then
-        return AKYRS.other_mods_word_to_enhancement_map(word)
+    for _, mod in ipairs(SMODS.mod_list) do
+        if mod.akyrs_maxwell_to_enhancement then
+            local v = mod.akyrs_maxwell_to_enhancement(word)
+            if v then
+                return v
+            end
+        end
+    end
+    if AKYRS_CROSSMOD.other_mods_word_to_enhancement_map(word) then
+        return AKYRS_CROSSMOD.other_mods_word_to_enhancement_map(word)
     end
     return nil
 end

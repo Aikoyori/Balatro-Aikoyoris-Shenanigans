@@ -12,13 +12,13 @@ SMODS.Atlas {
 }
 SMODS.Atlas {
     key = "ptaBooster",
-    path = "pta/riskrewardboosters.png",
+    path = "pta/boosters.png",
     px = 71,
     py = 95
 }
 SMODS.Atlas {
     key = "ptaTags",
-    path = "pta/riskrewardtags.png",
+    path = "pta/tags.png",
     px = 34,
     py = 34
 }

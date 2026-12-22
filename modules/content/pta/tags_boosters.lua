@@ -4,7 +4,7 @@ SMODS.Tag{
     loc_vars = function (self, info_queue, tag)
         info_queue[#info_queue+1] = G.P_CENTERS["p_akyrs_pta_risk_pack_mega"]
     end,
-    atlas = "ptaTags", pos = { x = 0, y = 0 },
+    atlas = "ptaTags", pos = { x = 0, y = 1 },
     apply = function (self, tag, context)
         if context.type == 'new_blind_choice' then
             local lock = tag.ID
@@ -50,7 +50,7 @@ for c, sz in ipairs({ "normal_1", "normal_2", "jumbo", "mega", "ultra" }) do
                 key = "p_akyrs_risk_pack_"..(normal_key and 'normal' or sz)
             }
         end,
-        atlas = 'ptaBooster', pos = { x = c - 1, y = 0 },
+        atlas = 'ptaBooster', pos = { x = c - 1, y = 1 },
         group_key = "k_akyrs_risk_pack",
         cost = sizer.cost,
         weight = sizer.weight,
@@ -79,7 +79,7 @@ for c, sz in ipairs({ "normal_1", "normal_2", "jumbo", "mega", "ultra" }) do
                 key = "p_akyrs_reward_pack_"..(normal_key and 'normal' or sz)
             }
         end,
-        atlas = 'ptaBooster', pos = { x = c - 1, y = 1 },
+        atlas = 'ptaBooster', pos = { x = c - 1, y = 2 },
         group_key = "k_akyrs_reward_pack",
         cost = sizer.cost,
         weight = 0,
@@ -103,7 +103,7 @@ for c, sz in ipairs({ "normal", "jumbo", "mega", "ultra" }) do
         in_pool = function (self, args)
             return false
         end,
-        atlas = "ptaTags", pos = { x = c, y = 0 },
+        atlas = "ptaTags", pos = { x = c, y = 1 },
         apply = function (self, tag, context)
             if context.type == 'new_blind_choice' then
                 local lock = tag.ID

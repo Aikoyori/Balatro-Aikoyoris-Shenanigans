@@ -84,6 +84,7 @@ assert(SMODS.load_file("./modules/config_menu.lua"))()
 -- PTA content
 assert(SMODS.load_file("./modules/content/pta/atlas.lua"))()
 assert(SMODS.load_file("./modules/content/pta/commons.lua"))()
+assert(SMODS.load_file("./modules/content/pta/jokers.lua"))()
 assert(SMODS.load_file("./modules/content/pta/risk.lua"))()
 assert(SMODS.load_file("./modules/content/pta/reward.lua"))()
 assert(SMODS.load_file("./modules/content/pta/tags_boosters.lua"))()

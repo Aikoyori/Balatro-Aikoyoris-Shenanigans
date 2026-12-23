@@ -9,9 +9,9 @@
 	"badge_colour": "7f007f",
 	"badge_text_colour": "ffffff",
 	"display_name": "AikoShen",
-	"version": "1.0.0-beta-14",
+	"version": "1.0.0-beta-15",
 	"dependencies": [
-		"Steamodded (>=26.1030.0~dev-a)", 
+		"Steamodded (>=26.1223.0)", 
 		"Lovely (>=0.10.0)", 
 		"Balatro (>=1.0.1o)"],
 	"conflicts": [

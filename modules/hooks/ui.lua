@@ -127,11 +127,79 @@ function Card:generate_UIBox_ability_table(vars)
             end
         end
     end
+    if self.config.center then
+    end
     if self.ability.set == "Risk" then
         local lx = AKYRS.DescriptionDummies['dd_akyrs_risk_cards_tooltip']
         generate_card_ui(lx, ret, nil, nil, nil, nil, nil, nil, self)
     end
     return ret
+end
+
+function AKYRS.prebadge_content(card, badges)    
+    local _c = card.config.center
+    local multiboxone = {}
+    local loc_vars = {}
+    local iq = {}
+    if _c.loc_vars then
+        loc_vars = _c:loc_vars(iq, card) or {}
+    end
+    localize{ type = "akyrs_payas_comments", set = loc_vars.set or _c.set, vars = loc_vars.vars, key = loc_vars.key or _c.key, nodes = multiboxone, default_col = G.C.UI.TEXT_INACTIVE, scale = 0.8 }
+    if #multiboxone >= 1 then
+        local oldshi = multiboxone[1]
+        local newshi = {
+            n = G.UIT.R,
+            config = {
+                align = "cm",
+            },
+            nodes = {
+                {
+                    n = G.UIT.R,
+                    config = {
+                        align = "cm",
+                        colour = lighten(G.C.GREY, 0.15),
+                        padding = 0.1,
+                        r = 1,
+                    },
+                    nodes = {
+                        -- the title
+                        {
+                            n = G.UIT.R,
+                            config = {
+                                align = "cm",
+                                padding = 0.05,
+                                r = 1,
+                            },
+                            nodes = {
+                                -- suddenly remembering my prefab mid coding lmao
+                                AKYRS.text_prefab({
+                                    no_shadow = true,
+                                    align = "cm",
+                                    scale = 0.3,
+                                    localize = {
+                                        "k_akyrs_pta_comment"
+                                    }
+                                })
+                            }
+                        },
+                        {
+                            n = G.UIT.R,
+                            config = {
+                                colour = G.C.UI.BACKGROUND_WHITE,
+                                align = "cm",
+                                padding = 0.2,
+                                r = 1,
+                                emboss = 0.05,
+                            },
+                            nodes = oldshi
+                        },
+                    }
+                }
+            }
+        }
+        badges[#badges+1] = newshi
+    end
+    return badges
 end
 
 local blindRemoveHook = Blind.remove

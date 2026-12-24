@@ -1,7 +1,7 @@
 SMODS.ConsumableType{
     key = "Reward",
-    primary_colour = HEX("57d5ff"),
-    secondary_colour = HEX("ff9ee3"),
+	secondary_colour = HEX('dc86c2'),
+	primary_colour = HEX('9dccf2'),
     collection_rows = { 5, 5 },
     shop_rate = 0,
     default = "c_akyrs_reward_conform"
@@ -363,7 +363,7 @@ AKYRS.PTA.Reward {
     end,
     use = function (self, card, area, copier)
         AKYRS.juice_like_tarot(card)
-        add_tag(Tag(SMODS.poll_object{ type = 'Tag', 'akyrs_reward_sprint_tag' }))
+        SMODS.create_tag({ key = SMODS.poll_object{ type = 'Tag', 'akyrs_reward_sprint_tag' } })
         AKYRS.simple_event_add(function ()
             if AKYRS.has_room(G.consumeables) then
                 SMODS.add_card({ set = 'Scenario', no_edition = true, seed = 'akyrs_reward_sprint_scenario', area = G.consumeables })

@@ -353,7 +353,7 @@ AKYRS.LetterJoker {
                         func = function ()
                             AKYRS.simple_event_add(
                                 function ()
-                                    add_tag(G.P_TAGS.tag_double)
+                                    SMODS.create_tag({ key = "tag_double" })
                                     return true
                                 end
                             )

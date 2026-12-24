@@ -84,7 +84,15 @@ assert(SMODS.load_file("./modules/config_menu.lua"))()
 -- PTA content
 assert(SMODS.load_file("./modules/content/pta/atlas.lua"))()
 assert(SMODS.load_file("./modules/content/pta/commons.lua"))()
-assert(SMODS.load_file("./modules/content/pta/jokers.lua"))()
+assert(SMODS.load_file("./modules/content/pta/jokers/common.lua"))()
+-- TODO: load them when i am done with them
+--[[
+assert(SMODS.load_file("./modules/content/pta/jokers/uncommon.lua"))()
+assert(SMODS.load_file("./modules/content/pta/jokers/rare.lua"))()
+assert(SMODS.load_file("./modules/content/pta/jokers/legendary.lua"))()
+assert(SMODS.load_file("./modules/content/pta/jokers/ahead.lua"))()
+assert(SMODS.load_file("./modules/content/pta/jokers/prismatic.lua"))()
+]]
 assert(SMODS.load_file("./modules/content/pta/risk.lua"))()
 assert(SMODS.load_file("./modules/content/pta/reward.lua"))()
 assert(SMODS.load_file("./modules/content/pta/tags_boosters.lua"))()

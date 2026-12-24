@@ -411,6 +411,13 @@ SMODS.Atlas {
 }
 
 SMODS.Atlas {
+    key = "haya_credits",
+    path = "credits/hayaunderscore.png",
+    px = 620,
+    py = 620
+}
+
+SMODS.Atlas {
     key = "inky_credits",
     path = "credits/inkyst.png",
     px = 49,

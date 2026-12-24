@@ -2093,8 +2093,7 @@ SMODS.Joker{
                                 message = localize("k_akyrs_pandora_give_tag"),
                                 func = function()
                                     AKYRS.simple_event_add(function()  
-                                        local tag = Tag("tag_standard")
-                                        add_tag(tag)
+                                        SMODS.create_tag({ key = "tag_standard" })
                                         card.ability.extras.current = 0
                                         return true
                                     end)

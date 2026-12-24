@@ -1460,7 +1460,7 @@ AKYRS.Scenario {
             for i = 1, card.ability.extras.tags do
                 AKYRS.simple_event_add(function ()
                     local tag_key = SMODS.poll_object{ type = 'Tag', seed = "akyrs_scenario_neutral_random_tag" }
-                    add_tag(Tag(tag_key))
+                    SMODS.create_tag({ key = tag_key })
                     return true
                 end, 0.5)
             end

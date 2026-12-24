@@ -2108,6 +2108,21 @@ return {
                 },
             },
         },
+        PTAJoker={
+            j_akyrs_pta_across_the_world = {
+                name = {
+                    "Across The World",
+                },
+                text = {
+                    {
+                        "WIP",
+                    },
+                },
+                akyrs_payas_comments = {
+                    "test paya comment",
+                }
+            },
+        },
         Joker={
             -- toga
             j_akyrs_toga_charmap = {
@@ -6723,6 +6738,7 @@ return {
             ph_akyrs_bets_redeemed="Bets redeemed this run",
             ph_akyrs_no_risk="No Risk Card",
             ph_akyrs_risk_used="Risk Cards for next Boss Blind",
+            k_akyrs_pta_comment="Paya's Comment:",
         },
         high_scores={},
         labels={
@@ -6767,6 +6783,7 @@ return {
             idea = 'Idea',
             code = 'Code',
             balancing = 'Balancing',
+            original = 'Original Mod',
         },
         akyrs_colour = {
             yellow = "Yellow",

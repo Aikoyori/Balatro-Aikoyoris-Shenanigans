@@ -6,7 +6,7 @@ AKYRS.Credits_List_by_Item = {}
 AKYRS.Credit_Buffer = {}
 AKYRS.Credit_Zone_List = {}
 
-AKYRS.CREDIT_TYPES = { 'art' , 'idea' , 'code' , 'balancing' }
+AKYRS.CREDIT_TYPES = { 'art' , 'idea' , 'code' , 'balancing', 'original' }
 AKYRS.CREDIT_ZONES = { 'main' , 'extras' , 'crossmod' , 'original' }
 
 ---@alias AKYRS.CreditCategory 'main' | 'extras' | 'crossmod' | 'original'
@@ -204,10 +204,45 @@ end
 AKYRS.Credit{
     key = 'haya',
     username = 'hayaunderscore',
-    no_atlas = true,
+    atlas = 'haya_credits',
     category = 'original',
     accredited = {
-
+        {  "c_akyrs_risk_hinder"        , { "original" }},
+        {  "c_akyrs_risk_hollow"        , { "original" }},
+        {  "c_akyrs_risk_leak"          , { "original" }}, 
+        {  "c_akyrs_risk_shrink"        , { "original" }},
+        {  "c_akyrs_risk_synthesis"     , { "original" }},
+        {  "c_akyrs_risk_burden"        , { "original" }},
+        {  "c_akyrs_risk_ethereal"      , { "original" }},
+        {  "c_akyrs_risk_cyclone"       , { "original" }},
+        {  "c_akyrs_risk_perpetuate"    , { "original" }},
+        {  "c_akyrs_risk_crime"         , { "original" }}, 
+        {  "c_akyrs_risk_double_down"   , { "original" }},
+        {  "c_akyrs_risk_shadowing"     , { "original" }},
+        {  "c_akyrs_risk_stunted"       , { "original" }},
+        {  "c_akyrs_risk_backfire"      , { "original" }},
+        {  "c_akyrs_risk_elusive"       , { "original" }},
+        {  "c_akyrs_risk_cast"          , { "original" }}, 
+        {  "c_akyrs_risk_elysium"       , { "original" }},
+        {  "c_akyrs_risk_prelude"       , { "original" }},
+        {  "c_akyrs_risk_flow"          , { "original" }}, 
+        {  "c_akyrs_reward_conform"     , { "original" }}, 
+        {  "c_akyrs_reward_chance"      , { "original" }}, 
+        {  "c_akyrs_reward_align"       , { "original" }}, 
+        {  "c_akyrs_reward_bloom"       , { "original" }}, 
+        {  "c_akyrs_reward_metalicize"  , { "original" }},
+        {  "c_akyrs_reward_shine"       , { "original" }}, 
+        {  "c_akyrs_reward_parlay"      , { "original" }}, 
+        {  "c_akyrs_reward_remember"    , { "original" }}, 
+        {  "c_akyrs_reward_dream"       , { "original" }}, 
+        {  "c_akyrs_reward_sprint"      , { "original" }}, 
+        {  "c_akyrs_reward_sulfur"      , { "original" }}, 
+        {  "c_akyrs_reward_enlighten"   , { "original" }},
+        {  "c_akyrs_reward_legacy"      , { "original" }}, 
+        {  "c_akyrs_reward_rebirth"     , { "original" }}, 
+        {  "c_akyrs_reward_recall"      , { "original" }}, 
+        {  "c_akyrs_reward_meld"        , { "original" }}, 
+        {  "c_akyrs_reward_harmony"     , { "original" }}, 
     },
     social_links = {
         
@@ -220,7 +255,42 @@ AKYRS.Credit{
     atlas = 'ariyi_credits',
     category = 'original',
     accredited = {
-        
+        {  "c_akyrs_risk_hinder"        , { "art", "idea" }},
+        {  "c_akyrs_risk_hollow"        , { "art", "idea" }},
+        {  "c_akyrs_risk_leak"          , { "art", "idea" }}, 
+        {  "c_akyrs_risk_shrink"        , { "art", "idea" }},
+        {  "c_akyrs_risk_synthesis"     , { "art", "idea" }},
+        {  "c_akyrs_risk_burden"        , { "art", "idea" }},
+        {  "c_akyrs_risk_ethereal"      , { "art", "idea" }},
+        {  "c_akyrs_risk_cyclone"       , { "art", "idea" }},
+        {  "c_akyrs_risk_perpetuate"    , { "art", "idea" }},
+        {  "c_akyrs_risk_crime"         , { "art", "idea" }}, 
+        {  "c_akyrs_risk_double_down"   , { "art", "idea" }},
+        {  "c_akyrs_risk_shadowing"     , { "art", "idea" }},
+        {  "c_akyrs_risk_stunted"       , { "art", "idea" }},
+        {  "c_akyrs_risk_backfire"      , { "art", "idea" }},
+        {  "c_akyrs_risk_elusive"       , { "art", "idea" }},
+        {  "c_akyrs_risk_cast"          , { "art", "idea" }}, 
+        {  "c_akyrs_risk_elysium"       , { "art", "idea" }},
+        {  "c_akyrs_risk_prelude"       , { "art", "idea" }},
+        {  "c_akyrs_risk_flow"          , { "art", "idea" }}, 
+        {  "c_akyrs_reward_conform"     , { "art", "idea" }}, 
+        {  "c_akyrs_reward_chance"      , { "art", "idea" }}, 
+        {  "c_akyrs_reward_align"       , { "art", "idea" }}, 
+        {  "c_akyrs_reward_bloom"       , { "art", "idea" }}, 
+        {  "c_akyrs_reward_metalicize"  , { "art", "idea" }},
+        {  "c_akyrs_reward_shine"       , { "art", "idea" }}, 
+        {  "c_akyrs_reward_parlay"      , { "art", "idea" }}, 
+        {  "c_akyrs_reward_remember"    , { "art", "idea" }}, 
+        {  "c_akyrs_reward_dream"       , { "art", "idea" }}, 
+        {  "c_akyrs_reward_sprint"      , { "art", "idea" }}, 
+        {  "c_akyrs_reward_sulfur"      , { "art", "idea" }}, 
+        {  "c_akyrs_reward_enlighten"   , { "art", "idea" }},
+        {  "c_akyrs_reward_legacy"      , { "art", "idea" }}, 
+        {  "c_akyrs_reward_rebirth"     , { "art", "idea" }}, 
+        {  "c_akyrs_reward_recall"      , { "art", "idea" }}, 
+        {  "c_akyrs_reward_meld"        , { "art", "idea" }}, 
+        {  "c_akyrs_reward_harmony"     , { "art", "idea" }}, 
     },
     social_links = {
         

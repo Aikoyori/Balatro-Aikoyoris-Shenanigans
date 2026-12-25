@@ -1245,7 +1245,26 @@ end
 local locHooker = localize
 function localize(args, misc_cat)
     if not args then args = {} end
-    return locHooker(args, misc_cat)
+    if args.type == 'descriptions' then
+        AKYRS.processing_description = true
+    end
+    local x = {locHooker(args, misc_cat)}
+    AKYRS.processing_description = nil
+    AKYRS.description_line_count = nil
+    return unpack(x)
+end
+
+local locboxhook = SMODS.localize_box
+function SMODS.localize_box(lines, args)
+    if not args then args = {} end
+    AKYRS.description_line_count = (AKYRS.description_line_count or 0) + 1
+    if AKYRS.processing_description then
+        if AKYRS.description_line_count > 1 and #SMODS.find_card('j_akyrs_pta_documentation') > 0 then
+            return
+        end
+    end
+    local x = {locboxhook(lines, args)}
+    return unpack(x)
 end
 
 --[[

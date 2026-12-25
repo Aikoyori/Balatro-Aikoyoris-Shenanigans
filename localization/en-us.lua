@@ -1106,8 +1106,8 @@ return {
             dd_akyrs_aikoyori_base_ability={
                 name="Steamodded & Lovely Ability",
                 text={
-                    "{X:mult,C:white} X#1# {} Mult per",
-                    "{C;attention}non-face{} cards scored",
+                    "{X:mult,C:white} X#1# {} Mult",
+                    "per {C;attention}non-face{} cards scored",
                 },
             },
             dd_akyrs_aikoyori_base_ability_absurd={
@@ -1925,8 +1925,8 @@ return {
             m_akyrs_cloud_card = {
                 name = "Cloud Card",
                 text = {
-                    "Gain {C:money}#1#{} per",
-                    "one of these in your deck",
+                    "Gain {C:money}#1#{}",
+                    "per one of these in your deck",
                     "at the {C:attention}end of the round",
                 }
             },
@@ -2115,11 +2115,45 @@ return {
                 },
                 text = {
                     {
-                        "WIP",
+                        "Buffoon Packs in the shop",
+                        "have a {C:green}#1# in #2# chance{}",
+                        "of being {C:attention}replaced{} with",
+                        "a corresponding {C:attention}Friend Pack",
                     },
                 },
-                akyrs_payas_comments = {
-                    "test paya comment",
+            },
+            j_akyrs_pta_documentation = {
+                name = {
+                    "Documentation",
+                },
+                text = {
+                    {
+                        "{X:mult,C:white} X#1# {} Mult",
+                        "Only the first line of",
+                        "any description is shown",
+                    },
+                },
+                akyrs_pta_comments = {
+                    '0/10 Documentation',
+                    'come back later',
+                }
+            },
+            j_akyrs_pta_flint_and_steel_2 = {
+                name = {
+                    "Flint and Steel 2",
+                },
+                text = {
+                    {
+                        "This Joker gains {C:mult}#2#{} Mult",
+                        "for each pair {C:attention}containing{} one {C:hearts}light{} {C:diamonds}suit{}",
+                        "and one {C:spades}dark {C:clubs}suit in {C:attention}scoring hand",
+                        "{C:inactive}(Currently {C:mult}#1#{} {C:inactive}Mult)",
+                    },
+                },
+                akyrs_pta_comments = {
+                    'Not to be confused',
+                    "with the Joker of the same name",
+                    'from MoreFluff',
                 }
             },
         },

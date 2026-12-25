@@ -189,6 +189,9 @@ target = "functions/misc_functions.lua"
 pattern = """  elseif args.type == 'raw_descriptions' then """
 position = "before"
 payload = """elseif args.type == 'akyrs_payas_comments' then 
+    if not args.set or not args.key then return end
+    if not G.localization.descriptions[args.set] then return end
+    if not G.localization.descriptions[args.set][args.key] then return end
     loc_target = G.localization.descriptions[args.set][args.key]
 elseif args.type == 'akyrs_misc' then 
     loc_target = {multi_line = true}

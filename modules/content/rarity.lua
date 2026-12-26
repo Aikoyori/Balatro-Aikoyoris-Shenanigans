@@ -36,3 +36,16 @@ SMODS.Rarity{
     },
 
 }
+
+-- display only rarity, it does not serve other purpose than look funny
+
+SMODS.Rarity{
+    key = "dud", 
+    default_weight = 0.00,
+    badge_colour = HEX('648F8C'),
+    disable_if_empty = true,
+    pools = {
+        ["Joker"] = true
+    },
+
+}

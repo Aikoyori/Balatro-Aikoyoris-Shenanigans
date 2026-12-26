@@ -3,7 +3,7 @@ SMODS.Joker {
     atlas = "ptaJokers2",
     pos = { x = 0, y = 8 },
     rarity = 1,
-    cost = 4,
+    cost = 3,
     config = {
         extras = {
             numer = 1,
@@ -29,7 +29,7 @@ SMODS.Joker {
     atlas = "ptaJokers2",
     pos = { x = 9, y = 1 },
     rarity = 1,
-    cost = 4,
+    cost = 3,
     config = {
         extras = {
             xmult = 1.75,
@@ -60,7 +60,7 @@ SMODS.Joker {
     atlas = "ptaJokers1",
     pos = { x = 5, y = 2 },
     rarity = 1,
-    cost = 4,
+    cost = 3,
     config = {
         extras = {
             mult = 0,
@@ -107,5 +107,43 @@ SMODS.Joker {
     end,
     attributes = {
         'mult', 'suit'
+    },
+}
+
+SMODS.Joker {
+    key = "pta_flush_tuah",
+    atlas = "ptaJokers2",
+    pos = { x = 0, y = 6 },
+    rarity = 1,
+    cost = 2,
+    config = {
+        extras = {
+            xmult = 1.2,
+        }
+    },
+    akyrs_display_rarity = 'akyrs_dud',
+    loc_vars = function (self, info_queue, card)
+        return {
+            set = "PTAJoker",
+            vars = {
+                (card.ability.extras.xmult),
+            }
+        }
+    end,
+    calculate = function (self, card, context)
+        if context.joker_main and next(context.poker_hands.Pair) then
+            local matches = 0
+            for _, c1 in ipairs(context.full_hand) do
+                matches = math.max(matches, #AKYRS.get_cards_with_matching_rank_and_suits(c1, context.full_hand))
+            end
+            if matches >= 1 then
+                return {
+                    xmult = card.ability.extras.xmult
+                }
+            end
+        end
+    end,
+    attributes = {
+        'xmult', 'pair', 'suit'
     },
 }

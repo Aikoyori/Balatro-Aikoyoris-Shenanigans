@@ -28,7 +28,7 @@ match_indent = true
 target = "game.lua"
 pattern = """        if G.check and G.SETTINGS.perf_mode then"""
 position = "before"
-payload = """if AKYRS.debug then 
+payload = """if AKYRS.debug_opts.debug_ui then 
 love.graphics.print("Garbage Count: "..collectgarbage("count"), 10, 80) 
 love.graphics.print("Time: ".. G.TIMERS.REAL, 10, 120) 
 end"""

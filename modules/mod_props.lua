@@ -277,6 +277,9 @@ AKYRS.debug_opts = {
   extra_displays = false,
   boss_music = false,
   monologue_music = false,
+  badge_debug = false,
+  debug_ui = false,
+  badge_hide_rarity = false,
 }
 
 SMODS.current_mod.custom_ui = function (mod_nodes)

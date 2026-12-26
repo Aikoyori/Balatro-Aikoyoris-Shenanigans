@@ -1658,3 +1658,17 @@ function AKYRS.smoothly_ease_emerald(x)
         end, 0.02, 'akyrs_sfx')
     end
 end
+
+
+AKYRS.get_cards_with_matching_rank_and_suits = function(card2match, listofcards)
+    local listofcards2workwith = AKYRS.filter_table(listofcards, function (item, index)
+        return item ~= card2match -- filter out the input card (why would you want this)
+    end, true, true)
+    return AKYRS.filter_table(listofcards2workwith, function (cardbeingchecked, index)
+        if card2match:get_id() == cardbeingchecked:get_id() and not (SMODS.has_no_rank(card2match) or SMODS.has_no_rank(cardbeingchecked)) then -- rank match
+            if not(SMODS.has_no_suit(card2match) or SMODS.has_no_suit(cardbeingchecked)) and (SMODS.has_any_suit(card2match) or SMODS.has_any_suit(cardbeingchecked) or card2match:is_suit(cardbeingchecked.base.suit or "Clubs")) then -- suit match
+                return true
+            end
+        end
+    end, true, true)
+end

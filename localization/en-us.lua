@@ -2118,7 +2118,8 @@ return {
                         "Buffoon Packs in the shop",
                         "have a {C:green}#1# in #2# chance{}",
                         "of being {C:attention}replaced{} with",
-                        "a corresponding {C:attention}Friend Pack",
+                        "a corresponding {C:dark_edition}Friend Pack",
+                        "NOT WORKING YET HOLD ON",
                     },
                 },
             },
@@ -2133,7 +2134,7 @@ return {
                         "any description is shown",
                     },
                 },
-                akyrs_pta_comments = {
+                akyrs_payas_comments = {
                     '0/10 Documentation',
                     'come back later',
                 }
@@ -2146,14 +2147,29 @@ return {
                     {
                         "This Joker gains {C:mult}#2#{} Mult",
                         "for each pair {C:attention}containing{} one {C:hearts}light{} {C:diamonds}suit{}",
-                        "and one {C:spades}dark {C:clubs}suit in {C:attention}scoring hand",
+                        "and one {C:spades}dark {C:clubs}suit{} in {C:attention}scoring hand",
                         "{C:inactive}(Currently {C:mult}#1#{} {C:inactive}Mult)",
                     },
                 },
-                akyrs_pta_comments = {
+                akyrs_payas_comments = {
                     'Not to be confused',
                     "with the Joker of the same name",
                     'from MoreFluff',
+                }
+            },
+            j_akyrs_pta_flush_tuah = {
+                name = {
+                    "Flush Tuah",
+                },
+                text = {
+                    {
+                        "{X:mult,C:white} X#1# {} Mult",
+                        "if played hand contains a {C:attention}Pair{}",
+                        "with {C:attention}matching{} suits",
+                    },
+                },
+                akyrs_payas_comments = {
+                    'spit on that thang',
                 }
             },
         },
@@ -6618,6 +6634,7 @@ return {
             k_akyrs_toggle_colourblind_ui = "High Contrast UI",
             k_akyrs_emerald = "Emerald",
             k_akyrs_slop = "Slop",
+            k_akyrs_dud = "Dud",
             k_akyrs_unique = "Unique",
             k_akyrs_alphabet_pack = "Alphabets",
             k_akyrs_umbral_pack = "Umbral Pack",

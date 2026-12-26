@@ -207,8 +207,24 @@ target = "functions/UI_definitions.lua"
 pattern = """      local badges = {}"""
 position = "after"
 payload = """
+local isctmodded, new_card_type = AKYRS.change_card_type_cadge(card, card_type)
+if isctmodded then 
+    card_type = new_card_type
+    AUT.card_type = card_type
+    AUT.badges.force_rarity = card_type
+end
 badges = AKYRS.prebadge_content(card, badges)
 """
+overwrite = true
+match_indent = true
+
+
+[[patches]]
+[patches.pattern]
+target = "functions/common_events.lua"
+pattern = """    (_c.set == 'Joker' and G.C.RARITY[_c.rarity]) or """
+position = "before"
+payload = """    (_c.set == 'Joker' and _c.akyrs_display_rarity and G.C.RARITY[_c.akyrs_display_rarity]) or """
 overwrite = true
 match_indent = true
 

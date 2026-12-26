@@ -136,74 +136,6 @@ function Card:generate_UIBox_ability_table(vars)
     return ret
 end
 
-function AKYRS.prebadge_content(card, badges)
-    if (card.config or {}).center then
-        local _c = card.config.center
-        local multiboxone = {}
-        local loc_vars = {}
-        local iq = {}
-        if _c.loc_vars then
-            loc_vars = _c:loc_vars(iq, card) or {}
-        end
-        localize{ type = "akyrs_payas_comments", set = loc_vars.set or _c.set, vars = loc_vars.vars, key = loc_vars.key or _c.key, nodes = multiboxone, default_col = G.C.UI.TEXT_INACTIVE, scale = 0.8 }
-        if #multiboxone >= 1 then
-            local oldshi = multiboxone[1]
-            local newshi = {
-                n = G.UIT.R,
-                config = {
-                    align = "cm",
-                },
-                nodes = {
-                    {
-                        n = G.UIT.R,
-                        config = {
-                            align = "cm",
-                            colour = lighten(G.C.GREY, 0.15),
-                            padding = 0.1,
-                            r = 1,
-                        },
-                        nodes = {
-                            -- the title
-                            {
-                                n = G.UIT.R,
-                                config = {
-                                    align = "cm",
-                                    padding = 0.05,
-                                    r = 1,
-                                },
-                                nodes = {
-                                    -- suddenly remembering my prefab mid coding lmao
-                                    AKYRS.text_prefab({
-                                        no_shadow = true,
-                                        align = "cm",
-                                        scale = 0.3,
-                                        localize = {
-                                            "k_akyrs_pta_comment"
-                                        }
-                                    })
-                                }
-                            },
-                            {
-                                n = G.UIT.R,
-                                config = {
-                                    colour = G.C.UI.BACKGROUND_WHITE,
-                                    align = "cm",
-                                    padding = 0.2,
-                                    r = 1,
-                                    emboss = 0.05,
-                                },
-                                nodes = oldshi
-                            },
-                        }
-                    }
-                }
-            }
-            badges[#badges+1] = newshi
-        end
-    end
-    return badges
-end
-
 local blindRemoveHook = Blind.remove
 function Blind:remove()
     if not AKYRS.do_not_remove_blind then
@@ -2561,4 +2493,92 @@ local HookbuildAchievementsTab = buildAchievementsTab
 function buildAchievementsTab(...)
     AKYRS.progress_debug()
 	return HookbuildAchievementsTab(...)
+end
+
+
+function AKYRS.prebadge_content(card, badges)
+    if (card.config or {}).center then
+        local _c = card.config.center
+        local multiboxone = {}
+        local loc_vars = {}
+        local iq = {}
+        if _c.loc_vars then
+            loc_vars = _c:loc_vars(iq, card) or {}
+        end
+        localize{ type = "akyrs_payas_comments", set = loc_vars.set or _c.set, vars = loc_vars.vars, key = loc_vars.key or _c.key, nodes = multiboxone, default_col = G.C.UI.TEXT_INACTIVE, scale = 0.8 }
+        if #multiboxone >= 1 then
+            local oldshi = multiboxone[1]
+            local newshi = {
+                n = G.UIT.R,
+                config = {
+                    align = "cm",
+                },
+                nodes = {
+                    {
+                        n = G.UIT.R,
+                        config = {
+                            align = "cm",
+                            colour = lighten(G.C.GREY, 0.15),
+                            padding = 0.1,
+                            r = 1,
+                        },
+                        nodes = {
+                            -- the title
+                            {
+                                n = G.UIT.R,
+                                config = {
+                                    align = "cm",
+                                    padding = 0.05,
+                                    r = 1,
+                                },
+                                nodes = {
+                                    -- suddenly remembering my prefab mid coding lmao
+                                    AKYRS.text_prefab({
+                                        no_shadow = true,
+                                        align = "cm",
+                                        scale = 0.3,
+                                        localize = {
+                                            "k_akyrs_pta_comment"
+                                        }
+                                    })
+                                }
+                            },
+                            {
+                                n = G.UIT.R,
+                                config = {
+                                    colour = G.C.UI.BACKGROUND_WHITE,
+                                    align = "cm",
+                                    padding = 0.1,
+                                    r = 1,
+                                    emboss = 0.05,
+                                },
+                                nodes = {transparent_multiline_text(multiboxone)}
+                            },
+                        }
+                    }
+                }
+            }
+            badges[#badges+1] = newshi
+        end
+    end
+    return badges
+end
+
+
+function AKYRS.change_card_type_cadge(card, card_type)
+    if card.config.center.akyrs_display_rarity then
+        return true, SMODS.Rarity:get_rarity_badge(card.config.center.akyrs_display_rarity)
+    end
+    return false
+end
+
+local gcttc = SMODS.get_card_type_text_colour
+function SMODS.get_card_type_text_colour(type, center, card)
+    if (card or {}).debuff then return end
+    if (center or {}).badge_text_colour then return center.badge_text_colour end
+    if type == 'Joker' and center and center.akyrs_display_rarity then
+        local rarity = ({"Common", "Uncommon", "Rare", "Legendary"})[center.akyrs_display_rarity] or center.akyrs_display_rarity
+        return SMODS.Rarities[rarity] and SMODS.Rarities[rarity].text_colour
+    end
+    return gcttc(type, center, card)
 end
